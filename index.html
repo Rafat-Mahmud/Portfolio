@@ -48,23 +48,11 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
-        <button type="button" class="btn-outline btn-sm" id="open-editor-btn">Edit Profile</button>
       </div>
     </div>
   </header>
 
-  <!-- Subtle template notice banner (dismissible & auto-hidden once user customizes) -->
-  <div class="template-bar" id="template-bar">
-    <div class="container template-bar-inner">
-      <p>
-        <strong>Template preview:</strong> Career &amp; project entries are <em>sample placeholders</em> (LinkedIn requires sign-in). Click <strong>Edit Profile</strong> to personalize live.
-      </p>
-      <div class="template-bar-actions">
-        <button type="button" class="text-link" id="banner-edit-btn">Customize</button>
-        <button type="button" class="text-link" id="banner-dismiss-btn">Dismiss</button>
-      </div>
-    </div>
-  </div>
+  <div class="template-bar"><div class="container template-bar-inner"><p>Career and project entries include sample placeholders.</p></div></div>
 
   <main id="main-content">
     <!-- Hero Section -->
@@ -338,7 +326,7 @@
               <p class="mono dossier-tag" id="stage-tag">FEED-100 &middot; Sample Template</p>
               <h3 id="stage-title">Academic Foundations</h3>
             </div>
-            <span class="mono dossier-period" id="stage-period">Replace via Edit Profile</span>
+            <span class="mono dossier-period" id="stage-period">Sample entry</span>
           </div>
           <p class="dossier-body" id="stage-body"></p>
           <ul class="dossier-highlights" id="stage-highlights"></ul>
@@ -558,40 +546,14 @@
           <p class="section-kicker mono">06 / Open Stream</p>
           <h2 class="section-title">Let’s build something worth scaling.</h2>
           <p class="contact-bio" data-bind="bio">
-            Always excited to talk process design, clean energy systems, reaction engineering, and data-driven plant optimization. Reach out directly on LinkedIn or send a quick note below.
+            Always excited to talk process design, clean energy systems, reaction engineering, and data-driven plant optimization. Reach out directly on LinkedIn.
           </p>
           <div class="contact-links">
             <a href="https://www.linkedin.com/in/rafat-mahmud-938883215" target="_blank" rel="noopener noreferrer" class="btn-primary">Connect on LinkedIn ↗</a>
-            <button type="button" class="btn-outline" id="copy-email-btn">
-              Copy Email (<span data-bind="email">hello@rafatmahmud.example</span>)
-            </button>
           </div>
         </div>
 
-        <form class="titration-form" id="contact-form">
-          <div class="titration-meter">
-            <div class="control-header mono">
-              <span>TITRATION READINESS</span>
-              <span id="titration-pct">0%</span>
-            </div>
-            <div class="meter-track"><div class="meter-fill" id="titration-fill"></div></div>
-          </div>
-
-          <label class="field">
-            <span>Your Name</span>
-            <input type="text" id="c-name" placeholder="Dr. Maya Lin" required />
-          </label>
-          <label class="field">
-            <span>Email</span>
-            <input type="email" id="c-email" placeholder="maya@lab.org" required />
-          </label>
-          <label class="field">
-            <span>Message</span>
-            <textarea id="c-message" rows="3" placeholder="Tell me about the process challenge, role, or research idea…" required></textarea>
-          </label>
-          <button type="submit" class="btn-primary btn-full" id="c-submit-btn">Send Note (Endpoint Preview)</button>
-          <p class="form-status mono" id="form-status" aria-live="polite"></p>
-        </form>
+        <p class="lab-note">For inquiries, connect on LinkedIn.</p>
       </div>
     </section>
   </main>
@@ -603,39 +565,6 @@
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
-
-  <!-- Slide-Over Profile Customizer Drawer -->
-  <div class="drawer-backdrop" id="editor-backdrop" hidden></div>
-  <aside class="editor-drawer" id="editor-drawer" aria-label="Customize portfolio profile" hidden>
-    <div class="drawer-head">
-      <div>
-        <p class="mono section-kicker">LIVE CUSTOMIZER</p>
-        <h3>Update Your Real Details</h3>
-      </div>
-      <button type="button" class="icon-btn" id="close-editor-btn" aria-label="Close editor">✕</button>
-    </div>
-
-    <form id="profile-editor-form" class="drawer-form">
-      <p class="drawer-note">Saves instantly to your browser’s local storage. Paste your LinkedIn headline, bio, email, or export a JSON backup.</p>
-      <label class="field"><span>Full Name</span><input type="text" id="ed-name" /></label>
-      <label class="field"><span>Eyebrow / Discipline</span><input type="text" id="ed-eyebrow" /></label>
-      <label class="field"><span>Hero Tagline</span><textarea id="ed-tagline" rows="2"></textarea></label>
-      <label class="field"><span>Location</span><input type="text" id="ed-location" /></label>
-      <label class="field"><span>Focus Areas</span><input type="text" id="ed-focus" /></label>
-      <label class="field"><span>About / Contact Bio</span><textarea id="ed-bio" rows="3"></textarea></label>
-      <label class="field"><span>Contact Email</span><input type="email" id="ed-email" /></label>
-      <label class="checkbox-row">
-        <input type="checkbox" id="ed-hide-template" />
-        <span>Hide “Sample Template” notices</span>
-      </label>
-
-      <div class="drawer-actions">
-        <button type="submit" class="btn-primary">Save Changes</button>
-        <button type="button" class="btn-outline" id="export-json-btn">Export JSON</button>
-        <button type="button" class="text-link mono" id="reset-profile-btn">Reset Sample</button>
-      </div>
-    </form>
-  </aside>
 
   <!-- Toast notification -->
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
