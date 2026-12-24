@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rafat Mahmud — Chemical Engineer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121518'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='700' text-anchor='middle' fill='%23f7f6f2'%3ERm%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Interactive portfolio of Rafat Mahmud, Chemical Engineer — featuring live molecular kinetics, McCabe-Thiele distillation, PID process control, and engineering simulations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Rafat Mahmud home">
+        <span class="brand-mark" aria-hidden="true">Rm</span>
+        <span class="brand-text" data-bind="name">Rafat Mahmud</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#sandbox">Kinetics</a>
+        <a href="#skills">Elements</a>
+        <a href="#process-map">Process Map</a>
+        <a href="#mini-labs">Mini-Labs</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="safety-chip" id="safety-indicator" title="Zero-incident lab streak. Test Thermal Runaway in the Reactor below!">
+          <span class="safety-label">HSE</span>
+          <span class="mono" id="safety-score">100%</span>
+        </button>
+        <button type="button" class="icon-btn" id="sound-toggle" aria-label="Toggle lab sound effects" title="Toggle subtle lab audio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="sound-icon">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark or light lab theme" title="Switch lab lighting">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="theme-icon">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn-outline btn-sm" id="open-editor-btn">Edit Profile</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subtle template notice banner (dismissible & auto-hidden once user customizes) -->
+  <div class="template-bar" id="template-bar">
+    <div class="container template-bar-inner">
+      <p>
+        <strong>Template preview:</strong> Career &amp; project entries are <em>sample placeholders</em> (LinkedIn requires sign-in). Click <strong>Edit Profile</strong> to personalize live.
+      </p>
+      <div class="template-bar-actions">
+        <button type="button" class="text-link" id="banner-edit-btn">Customize</button>
+        <button type="button" class="text-link" id="banner-dismiss-btn">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow mono" data-bind="eyebrow">Chemical Engineering &middot; Process Design</p>
+          <h1 class="hero-title" data-bind="name">Rafat Mahmud</h1>
+          <p class="hero-lead" data-bind="tagline">
+            Turning transport phenomena, reaction kinetics, and thermodynamics into cleaner, sharper, scalable industrial systems.
+          </p>
+          <div class="hero-meta mono">
+            <span data-bind="location">Dhaka, Bangladesh</span>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <span data-bind="focus">Simulation &middot; Catalysis &middot; Process Optimization</span>
+          </div>
+          <div class="hero-cta">
+            <a href="#sandbox" class="btn-primary">Fire Up the Reactor</a>
+            <a href="#mini-labs" class="btn-outline">Play Mini-Labs</a>
+            <a href="https://www.linkedin.com/in/rafat-mahmud-938883215" target="_blank" rel="noopener noreferrer" class="text-link mono" id="hero-linkedin-link">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="hero-image-wrap">
+            <img src="assets/hero-lab.jpg" alt="Minimalist stainless steel micro-distillation column and borosilicate volumetric flask with teal solution" width="800" height="600" />
+          </div>
+          <figcaption class="hero-caption mono">
+            <span>FIG 01 — Micro-distillation &amp; condensation bench</span>
+            <span>T = 298.15 K &middot; P = 101.3 kPa</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Live Reactor Sandbox -->
+    <section class="section" id="sandbox">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker mono">01 / Interactive Kinetics</p>
+            <h2 class="section-title">Live Reaction Chamber</h2>
+          </div>
+          <p class="section-desc">
+            A real-time Arrhenius collision simulator for <span class="mono">A + B → C + ΔH</span>. Click anywhere inside the vessel to inject fresh reactants, lower the activation barrier with a catalyst, or dare to trigger thermal runaway.
+          </p>
+        </div>
+
+        <div class="reactor-bench">
+          <div class="reactor-stage-wrap">
+            <canvas id="reactor-canvas" aria-label="Interactive chemical reaction kinetics simulation canvas"></canvas>
+            <div class="reactor-overlay-top mono">
+              <span id="reactor-status">STEADY STATE</span>
+              <span>Click vessel to inject A + B</span>
+            </div>
+            <div class="reactor-alert" id="reactor-alert" hidden>
+              <span class="mono">WARNING: ΔT/dt EXCEEDED &mdash; THERMAL RUNAWAY</span>
+              <button type="button" class="btn-quench" id="quench-btn">Quench with N₂</button>
+            </div>
+          </div>
+
+          <div class="reactor-panel">
+            <div class="telemetry-grid">
+              <div class="metric">
+                <span class="metric-label">Conversion (X<sub>A</sub>)</span>
+                <span class="metric-value mono" id="metric-conversion">0.0%</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Temp (T)</span>
+                <span class="metric-value mono" id="metric-temp">360 K</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Rate k(T)</span>
+                <span class="metric-value mono" id="metric-rate">0.00 s⁻¹</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Yield (C mol)</span>
+                <span class="metric-value mono" id="metric-yield">0</span>
+              </div>
+            </div>
+
+            <div class="control-stack">
+              <label class="control-row" for="temp-slider">
+                <div class="control-header">
+                  <span>Reactor Temperature</span>
+                  <span class="mono" id="temp-readout">360 K</span>
+                </div>
+                <input type="range" id="temp-slider" min="250" max="850" step="5" value="360" />
+              </label>
+
+              <label class="control-row" for="pressure-slider">
+                <div class="control-header">
+                  <span>Compression (Piston P)</span>
+                  <span class="mono" id="pressure-readout">1.0 bar</span>
+                </div>
+                <input type="range" id="pressure-slider" min="1.0" max="3.0" step="0.1" value="1.0" />
+              </label>
+
+              <div class="toggle-row">
+                <button type="button" class="btn-outline btn-toggle" id="catalyst-btn" aria-pressed="false">
+                  Catalyst Bed: <strong id="catalyst-state">OFF</strong>
+                </button>
+                <button type="button" class="btn-outline btn-danger" id="runaway-btn">Trigger Runaway</button>
+              </div>
+
+              <div class="toggle-row">
+                <button type="button" class="text-link mono" id="inject-burst-btn">+ Inject 12 Reactants</button>
+                <button type="button" class="text-link mono" id="reset-reactor-btn">Reset Vessel</button>
+              </div>
+            </div>
+
+            <div class="legend-row mono">
+              <span><i class="dot dot-a"></i> Reactant A</span>
+              <span><i class="dot dot-b"></i> Reactant B</span>
+              <span><i class="dot dot-c"></i> Product C</span>
+              <span><i class="dot dot-cat"></i> Catalyst</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Periodic Table of Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker mono">02 / Elemental Matrix</p>
+            <h2 class="section-title">Periodic Table of Capabilities</h2>
+          </div>
+          <p class="section-desc">
+            Select any element to inspect its engineering role. Add two elements to the <strong>Synthesis Flask</strong> below to discover combined capabilities.
+          </p>
+        </div>
+
+        <div class="skills-toolbar">
+          <div class="filter-strip" id="skill-filters" role="group" aria-label="Filter skills by domain">
+            <button type="button" class="filter-chip active" data-domain="all">All</button>
+            <button type="button" class="filter-chip" data-domain="simulation">Simulation</button>
+            <button type="button" class="filter-chip" data-domain="transport">Transport</button>
+            <button type="button" class="filter-chip" data-domain="compute">Compute &amp; Control</button>
+            <button type="button" class="filter-chip" data-domain="sustainability">Safety &amp; Energy</button>
+          </div>
+        </div>
+
+        <div class="skills-layout">
+          <div class="periodic-grid" id="periodic-grid" role="list" aria-label="Chemical engineering skills periodic table"></div>
+
+          <aside class="element-inspector" id="element-inspector" aria-live="polite">
+            <div class="inspector-top">
+              <div class="element-badge" id="insp-badge">
+                <span class="mono el-num" id="insp-num">01</span>
+                <span class="el-sym" id="insp-sym">As</span>
+              </div>
+              <div>
+                <p class="mono inspector-domain" id="insp-domain">Process Simulation</p>
+                <h3 id="insp-name">Aspen Plus</h3>
+              </div>
+            </div>
+            <p class="inspector-desc" id="insp-desc"></p>
+            <dl class="inspector-specs mono">
+              <div><dt>Atomic Mass</dt><dd id="insp-mass">94.0 u</dd></div>
+              <div><dt>Phase State</dt><dd id="insp-phase">Daily Driver</dd></div>
+              <div><dt>Core Unit</dt><dd id="insp-unit">Flowsheet</dd></div>
+            </dl>
+            <button type="button" class="btn-outline btn-sm" id="add-to-flask-btn">+ Add to Synthesis Flask</button>
+
+            <hr class="hairline" />
+
+            <div class="flask-box">
+              <div class="flask-head">
+                <span class="mono flask-label">SYNTHESIS FLASK</span>
+                <button type="button" class="text-link mono" id="clear-flask-btn">Clear</button>
+              </div>
+              <div class="flask-slots" id="flask-slots">
+                <span class="flask-empty mono">Select two elements to synthesize…</span>
+              </div>
+              <div class="flask-result" id="flask-result" hidden></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Process Flow Diagram (Career & Journey) -->
+    <section class="section" id="process-map">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker mono">03 / Process Flow Diagram</p>
+            <h2 class="section-title">Engineering Journey as a PFD</h2>
+          </div>
+          <p class="section-desc">
+            Click any unit operation along the stream to inspect education, experience, research, and impact milestones. Sample entries are ready for your LinkedIn data.
+          </p>
+        </div>
+
+        <div class="pfd-wrap">
+          <svg class="pfd-svg" id="pfd-svg" viewBox="0 0 1000 232" role="img" aria-label="Interactive Process Flow Diagram representing Rafat Mahmud's career stages">
+            <!-- Piping lines -->
+            <g class="pfd-pipes" fill="none" stroke-width="2.2">
+              <path d="M 140 110 L 235 110" class="pipe-line" />
+              <path d="M 355 110 L 445 110" class="pipe-line" />
+              <path d="M 545 110 L 645 110" class="pipe-line" />
+              <path d="M 765 110 L 855 110" class="pipe-line" />
+              <path d="M 140 110 L 235 110" class="pipe-flow" />
+              <path d="M 355 110 L 445 110" class="pipe-flow" />
+              <path d="M 545 110 L 645 110" class="pipe-flow" />
+              <path d="M 765 110 L 855 110" class="pipe-flow" />
+            </g>
+
+            <!-- Stream labels -->
+            <g class="pfd-stream-labels">
+              <text x="187" y="96" text-anchor="middle">S-101</text>
+              <text x="400" y="96" text-anchor="middle">S-201</text>
+              <text x="595" y="96" text-anchor="middle">S-301</text>
+              <text x="810" y="96" text-anchor="middle">S-401</text>
+            </g>
+
+            <!-- Unit 1: Feed / Education -->
+            <g class="pfd-node active" data-stage="feed" tabindex="0" role="button" aria-label="Inspect Feed: Education and Foundations">
+              <rect x="40" y="68" width="100" height="84" rx="10" class="node-body" />
+              <path d="M 66 110 L 114 110 M 90 86 L 90 134" class="node-glyph" opacity="0.25" />
+              <polygon points="82,98 104,110 82,122" class="node-glyph-fill" />
+              <text x="90" y="176" text-anchor="middle" class="node-tag">FEED-100</text>
+              <text x="90" y="195" text-anchor="middle" class="node-sub">Foundations</text>
+            </g>
+
+            <!-- Unit 2: Reactor / Projects -->
+            <g class="pfd-node" data-stage="reactor" tabindex="0" role="button" aria-label="Inspect R-101: Process Projects">
+              <rect x="235" y="54" width="120" height="112" rx="18" class="node-body" />
+              <line x1="255" y1="90" x2="335" y2="90" class="node-glyph" />
+              <line x1="295" y1="74" x2="295" y2="128" class="node-glyph" />
+              <path d="M 275 128 L 315 128" class="node-glyph" stroke-width="2.5" />
+              <text x="295" y="186" text-anchor="middle" class="node-tag">R-101</text>
+              <text x="295" y="205" text-anchor="middle" class="node-sub">Flagship Work</text>
+            </g>
+
+            <!-- Unit 3: Distillation Column / Experience -->
+            <g class="pfd-node" data-stage="column" tabindex="0" role="button" aria-label="Inspect T-201: Experience">
+              <rect x="445" y="36" width="100" height="148" rx="44" class="node-body" />
+              <line x1="464" y1="76" x2="526" y2="76" class="node-glyph" />
+              <line x1="464" y1="100" x2="526" y2="100" class="node-glyph" />
+              <line x1="464" y1="124" x2="526" y2="124" class="node-glyph" />
+              <line x1="464" y1="148" x2="526" y2="148" class="node-glyph" />
+              <text x="495" y="204" text-anchor="middle" class="node-tag">T-201</text>
+              <text x="495" y="222" text-anchor="middle" class="node-sub">Experience</text>
+            </g>
+
+            <!-- Unit 4: Heat Exchanger / Research -->
+            <g class="pfd-node" data-stage="exchanger" tabindex="0" role="button" aria-label="Inspect E-301: Research">
+              <circle cx="705" cy="110" r="60" class="node-body" />
+              <path d="M 658 110 L 682 110 L 696 86 L 714 134 L 728 110 L 752 110" class="node-glyph" fill="none" />
+              <text x="705" y="190" text-anchor="middle" class="node-tag">E-301</text>
+              <text x="705" y="209" text-anchor="middle" class="node-sub">Research</text>
+            </g>
+
+            <!-- Unit 5: Product Tank / Recognition -->
+            <g class="pfd-node" data-stage="product" tabindex="0" role="button" aria-label="Inspect P-401: Recognition and Goals">
+              <rect x="855" y="64" width="108" height="92" rx="14" class="node-body" />
+              <path d="M 857 122 Q 885 112 909 122 T 961 122 L 961 144 Q 961 154 949 154 L 869 154 Q 857 154 857 144 Z" class="node-liquid" />
+              <text x="909" y="178" text-anchor="middle" class="node-tag">P-401</text>
+              <text x="909" y="197" text-anchor="middle" class="node-sub">Next Chapter</text>
+            </g>
+          </svg>
+        </div>
+
+        <article class="stage-dossier" id="stage-dossier" aria-live="polite">
+          <div class="dossier-head">
+            <div>
+              <p class="mono dossier-tag" id="stage-tag">FEED-100 &middot; Sample Template</p>
+              <h3 id="stage-title">Academic Foundations</h3>
+            </div>
+            <span class="mono dossier-period" id="stage-period">Replace via Edit Profile</span>
+          </div>
+          <p class="dossier-body" id="stage-body"></p>
+          <ul class="dossier-highlights" id="stage-highlights"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Chemical Engineering Mini-Labs -->
+    <section class="section" id="mini-labs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker mono">04 / Interactive Lab Bench</p>
+            <h2 class="section-title">Play With Real Unit Operations</h2>
+          </div>
+          <p class="section-desc">
+            Three live calculators built from real chemical engineering equations. Tune distillation reflux, tame a PID thermal loop, or sweep CO₂ past its critical point.
+          </p>
+        </div>
+
+        <div class="lab-tabs" role="tablist" aria-label="Interactive engineering simulators">
+          <button type="button" role="tab" class="lab-tab active" aria-selected="true" data-lab="distillation" id="tab-distillation">McCabe–Thiele Distillation</button>
+          <button type="button" role="tab" class="lab-tab" aria-selected="false" data-lab="pid" id="tab-pid">PID Thermal Controller</button>
+          <button type="button" role="tab" class="lab-tab" aria-selected="false" data-lab="vdw" id="tab-vdw">Real Gas (Van der Waals)</button>
+        </div>
+
+        <!-- Lab 1: McCabe-Thiele -->
+        <div class="lab-panel active" id="panel-distillation" role="tabpanel" aria-labelledby="tab-distillation">
+          <div class="distill-grid">
+            <div class="canvas-card">
+              <canvas id="mccabe-canvas" aria-label="McCabe-Thiele x-y distillation equilibrium diagram"></canvas>
+            </div>
+
+            <div class="column-card">
+              <canvas id="column-canvas" aria-label="Animated distillation column schematic showing vapor bubbles and tray count"></canvas>
+            </div>
+
+            <div class="lab-controls">
+              <div class="challenge-badge" id="distill-badge">
+                <span class="mono">GOAL</span>
+                <span id="distill-goal-text">Reach x<sub>D</sub>=96% with N ≤ 14 trays &amp; R ≤ 2.2×R<sub>min</sub></span>
+              </div>
+
+              <div class="telemetry-grid compact">
+                <div class="metric">
+                  <span class="metric-label">Theoretical Trays (N)</span>
+                  <span class="metric-value mono" id="mt-trays">—</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">Min Reflux (R<sub>min</sub>)</span>
+                  <span class="metric-value mono" id="mt-rmin">—</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">Reflux Ratio (R/R<sub>min</sub>)</span>
+                  <span class="metric-value mono" id="mt-rratio">—</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">Cost Index</span>
+                  <span class="metric-value mono" id="mt-cost">—</span>
+                </div>
+              </div>
+
+              <label class="control-row" for="reflux-slider">
+                <div class="control-header">
+                  <span>Reflux Ratio (R)</span>
+                  <span class="mono" id="reflux-readout">2.10</span>
+                </div>
+                <input type="range" id="reflux-slider" min="0.8" max="6.0" step="0.05" value="2.1" />
+              </label>
+
+              <label class="control-row" for="feedq-slider">
+                <div class="control-header">
+                  <span>Feed Quality (q)</span>
+                  <span class="mono" id="feedq-readout">1.00 (Sat. Liquid)</span>
+                </div>
+                <input type="range" id="feedq-slider" min="0.2" max="1.4" step="0.05" value="1.0" />
+              </label>
+
+              <label class="control-row" for="alpha-slider">
+                <div class="control-header">
+                  <span>Relative Volatility (α)</span>
+                  <span class="mono" id="alpha-readout">2.60</span>
+                </div>
+                <input type="range" id="alpha-slider" min="1.6" max="4.0" step="0.1" value="2.6" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 2: PID Controller -->
+        <div class="lab-panel" id="panel-pid" role="tabpanel" aria-labelledby="tab-pid" hidden>
+          <div class="pid-grid">
+            <div class="canvas-card wide">
+              <canvas id="pid-canvas" aria-label="PID thermal controller step response graph"></canvas>
+            </div>
+            <div class="lab-controls">
+              <div class="challenge-badge" id="pid-badge">
+                <span class="mono">GOAL</span>
+                <span id="pid-goal-text">Overshoot &lt; 5% &amp; steady-state error &lt; 1°C</span>
+              </div>
+
+              <div class="telemetry-grid compact">
+                <div class="metric">
+                  <span class="metric-label">Overshoot</span>
+                  <span class="metric-value mono" id="pid-overshoot">—</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">Final Error</span>
+                  <span class="metric-value mono" id="pid-error">—</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">Settling (s)</span>
+                  <span class="metric-value mono" id="pid-settle">—</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">Peak Temp</span>
+                  <span class="metric-value mono" id="pid-peak">—</span>
+                </div>
+              </div>
+
+              <label class="control-row" for="kp-slider">
+                <div class="control-header"><span>Proportional (K<sub>p</sub>)</span><span class="mono" id="kp-readout">2.2</span></div>
+                <input type="range" id="kp-slider" min="0.2" max="8.0" step="0.1" value="2.2" />
+              </label>
+              <label class="control-row" for="ki-slider">
+                <div class="control-header"><span>Integral (K<sub>i</sub>)</span><span class="mono" id="ki-readout">0.65</span></div>
+                <input type="range" id="ki-slider" min="0.0" max="2.5" step="0.05" value="0.65" />
+              </label>
+              <label class="control-row" for="kd-slider">
+                <div class="control-header"><span>Derivative (K<sub>d</sub>)</span><span class="mono" id="kd-readout">1.4</span></div>
+                <input type="range" id="kd-slider" min="0.0" max="5.0" step="0.1" value="1.4" />
+              </label>
+
+              <div class="toggle-row">
+                <button type="button" class="btn-outline btn-sm" id="pid-disturb-btn">Toggle Cold-Feed Disturbance</button>
+                <button type="button" class="text-link mono" id="pid-autotune-btn">Prodigy Auto-Tune</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 3: Van der Waals -->
+        <div class="lab-panel" id="panel-vdw" role="tabpanel" aria-labelledby="tab-vdw" hidden>
+          <div class="pid-grid">
+            <div class="canvas-card wide">
+              <canvas id="vdw-canvas" aria-label="Van der Waals CO2 pressure-volume isotherm diagram"></canvas>
+            </div>
+            <div class="lab-controls">
+              <div class="challenge-badge" id="vdw-badge">
+                <span class="mono">CO₂ PHASE</span>
+                <span id="vdw-phase-text">Supercritical Fluid (T &gt; T<sub>c</sub>)</span>
+              </div>
+
+              <div class="telemetry-grid compact">
+                <div class="metric">
+                  <span class="metric-label">Temperature</span>
+                  <span class="metric-value mono" id="vdw-t-metric">310 K</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">Reduced T<sub>r</sub></span>
+                  <span class="metric-value mono" id="vdw-tr-metric">1.02</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">Critical T<sub>c</sub></span>
+                  <span class="metric-value mono">304.2 K</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">Critical P<sub>c</sub></span>
+                  <span class="metric-value mono">73.8 bar</span>
+                </div>
+              </div>
+
+              <label class="control-row" for="vdw-temp-slider">
+                <div class="control-header"><span>Isotherm Temperature (T)</span><span class="mono" id="vdw-temp-readout">310 K</span></div>
+                <input type="range" id="vdw-temp-slider" min="255" max="365" step="1" value="310" />
+              </label>
+
+              <p class="lab-note">
+                Solid line = real CO₂ Van der Waals behavior (<span class="mono">a = 3.64</span>, <span class="mono">b = 0.0427 L/mol</span>). Dashed line = Ideal Gas (<span class="mono">PV = RT</span>). Slide below <span class="mono">304.2 K</span> to watch the phase loop emerge.
+              </p>
+              <button type="button" class="text-link mono" id="vdw-snap-tc-btn">Snap to Critical Point (304.2 K)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Projects / Lab Notebook -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker mono">05 / Lab Notebook</p>
+            <h2 class="section-title">Selected Engineering Studies</h2>
+          </div>
+          <p class="section-desc">
+            Sample chemical engineering case-study templates showing how your real projects will read. Click any row to open full process specs, metrics, and tooling.
+          </p>
+        </div>
+
+        <div class="filter-strip" id="project-filters" role="group" aria-label="Filter engineering projects">
+          <button type="button" class="filter-chip active" data-cat="all">All</button>
+          <button type="button" class="filter-chip" data-cat="Simulation">Simulation</button>
+          <button type="button" class="filter-chip" data-cat="Sustainability">Sustainability</button>
+          <button type="button" class="filter-chip" data-cat="Control & AI">Control &amp; AI</button>
+          <button type="button" class="filter-chip" data-cat="Unit Ops">Unit Ops</button>
+        </div>
+
+        <div class="notebook-list" id="notebook-list"></div>
+      </div>
+    </section>
+
+    <!-- About & Contact -->
+    <section class="section section-contact" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <p class="section-kicker mono">06 / Open Stream</p>
+          <h2 class="section-title">Let’s build something worth scaling.</h2>
+          <p class="contact-bio" data-bind="bio">
+            Always excited to talk process design, clean energy systems, reaction engineering, and data-driven plant optimization. Reach out directly on LinkedIn or send a quick note below.
+          </p>
+          <div class="contact-links">
+            <a href="https://www.linkedin.com/in/rafat-mahmud-938883215" target="_blank" rel="noopener noreferrer" class="btn-primary">Connect on LinkedIn ↗</a>
+            <button type="button" class="btn-outline" id="copy-email-btn">
+              Copy Email (<span data-bind="email">hello@rafatmahmud.example</span>)
+            </button>
+          </div>
+        </div>
+
+        <form class="titration-form" id="contact-form">
+          <div class="titration-meter">
+            <div class="control-header mono">
+              <span>TITRATION READINESS</span>
+              <span id="titration-pct">0%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="titration-fill"></div></div>
+          </div>
+
+          <label class="field">
+            <span>Your Name</span>
+            <input type="text" id="c-name" placeholder="Dr. Maya Lin" required />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="c-email" placeholder="maya@lab.org" required />
+          </label>
+          <label class="field">
+            <span>Message</span>
+            <textarea id="c-message" rows="3" placeholder="Tell me about the process challenge, role, or research idea…" required></textarea>
+          </label>
+          <button type="submit" class="btn-primary btn-full" id="c-submit-btn">Send Note (Endpoint Preview)</button>
+          <p class="form-status mono" id="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner mono">
+      <span>&copy; <span id="year">2026</span> <span data-bind="name">Rafat Mahmud</span></span>
+      <span>Built with real chemical engineering physics &middot; No bloat</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Profile Customizer Drawer -->
+  <div class="drawer-backdrop" id="editor-backdrop" hidden></div>
+  <aside class="editor-drawer" id="editor-drawer" aria-label="Customize portfolio profile" hidden>
+    <div class="drawer-head">
+      <div>
+        <p class="mono section-kicker">LIVE CUSTOMIZER</p>
+        <h3>Update Your Real Details</h3>
+      </div>
+      <button type="button" class="icon-btn" id="close-editor-btn" aria-label="Close editor">✕</button>
+    </div>
+
+    <form id="profile-editor-form" class="drawer-form">
+      <p class="drawer-note">Saves instantly to your browser’s local storage. Paste your LinkedIn headline, bio, email, or export a JSON backup.</p>
+      <label class="field"><span>Full Name</span><input type="text" id="ed-name" /></label>
+      <label class="field"><span>Eyebrow / Discipline</span><input type="text" id="ed-eyebrow" /></label>
+      <label class="field"><span>Hero Tagline</span><textarea id="ed-tagline" rows="2"></textarea></label>
+      <label class="field"><span>Location</span><input type="text" id="ed-location" /></label>
+      <label class="field"><span>Focus Areas</span><input type="text" id="ed-focus" /></label>
+      <label class="field"><span>About / Contact Bio</span><textarea id="ed-bio" rows="3"></textarea></label>
+      <label class="field"><span>Contact Email</span><input type="email" id="ed-email" /></label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="ed-hide-template" />
+        <span>Hide “Sample Template” notices</span>
+      </label>
+
+      <div class="drawer-actions">
+        <button type="submit" class="btn-primary">Save Changes</button>
+        <button type="button" class="btn-outline" id="export-json-btn">Export JSON</button>
+        <button type="button" class="text-link mono" id="reset-profile-btn">Reset Sample</button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Toast notification -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
