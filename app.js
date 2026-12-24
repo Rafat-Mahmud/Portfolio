@@ -20,12 +20,13 @@
   const profile = Object.freeze({ ...DEFAULT_PROFILE });
 
   // ---- Audio (opt-in subtle synth cues) ----
-  let soundOn = false;
+  let soundOn = true;
   let audioCtx = null;
   function chime(freq = 640, dur = 0.06, type = "sine", gainVal = 0.04) {
     if (!soundOn) return;
     try {
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = type;
@@ -86,8 +87,6 @@
       const key = el.getAttribute("data-bind");
       if (profile[key] !== undefined) el.textContent = profile[key];
     });
-    const bar = document.getElementById("template-bar");
-    if (bar) bar.hidden = !!profile.hideTemplate;
     document.title = `${profile.name} — Chemical Engineer`;
   }
 
@@ -1260,6 +1259,7 @@
   // Sound toggle
   document.getElementById("sound-toggle").addEventListener("click", () => {
     soundOn = !soundOn;
+    document.getElementById("sound-toggle").setAttribute("aria-pressed", String(soundOn));
     document.getElementById("sound-icon").innerHTML = soundOn
       ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>`
       : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>`;
