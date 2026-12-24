@@ -68,21 +68,11 @@
           <span id="hse-score">100%</span>
         </span>
         <button id="sound-btn" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-mono hover:border-[var(--foreground)] transition-colors" title="Toggle subtle lab sound cues">SFX: OFF</button>
-        <button id="open-editor-btn" type="button" class="px-3 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:bg-[var(--content)] transition-colors">Edit Profile</button>
       </div>
     </div>
   </header>
 
-  <!-- Editable Notice Strip -->
-  <div id="template-bar" class="border-b border-[var(--card-border)] bg-[var(--content)]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-      <span><strong class="text-[var(--foreground)]">Sample template preview:</strong> LinkedIn requires sign-in, so career &amp; project items are editable placeholders. Click <strong class="text-[var(--foreground)]">Edit Profile</strong> to personalize live.</span>
-      <div class="flex items-center gap-4">
-        <button id="banner-edit-btn" type="button" class="text-[var(--link)] underline underline-offset-2 font-medium">Customize</button>
-        <button id="banner-dismiss-btn" type="button" class="hover:text-[var(--foreground)]">Dismiss</button>
-      </div>
-    </div>
-  </div>
+  <div id="template-bar"><p>Career and project entries include sample placeholders.</p></div>
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6">
     <!-- Hero -->
@@ -331,7 +321,7 @@
             <p id="s-tag" class="font-mono text-xs text-[var(--primary)]">FEED-100 · Sample Template</p>
             <h3 id="s-title" class="text-xl font-bold tracking-tight">Academic Foundations</h3>
           </div>
-          <span id="s-period" class="font-mono text-xs text-[var(--muted-foreground)]">Editable placeholder</span>
+          <span id="s-period" class="font-mono text-xs text-[var(--muted-foreground)]">Sample entry</span>
         </div>
         <p id="s-body" class="text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed"></p>
         <ul id="s-list" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm pt-2 list-disc pl-5"></ul>
@@ -464,28 +454,10 @@
         </p>
         <div class="flex flex-wrap gap-3 pt-2">
           <a href="https://www.linkedin.com/in/rafat-mahmud-938883215" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium hover:opacity-90">Connect on LinkedIn ↗</a>
-          <button id="copy-email-btn" type="button" class="px-4 py-2.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-sm font-medium hover:bg-[var(--content)]">Copy Email</button>
         </div>
       </div>
 
-      <form id="contact-form" class="lg:col-span-6 rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-4">
-        <div class="space-y-1.5">
-          <div class="flex justify-between font-mono text-xs">
-            <span class="text-[var(--muted-foreground)]">TITRATION READINESS</span>
-            <span id="tit-pct" class="text-[var(--primary)] font-semibold">0%</span>
-          </div>
-          <div class="h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
-            <div id="tit-bar" class="h-full w-0 bg-[var(--primary)] transition-all duration-300"></div>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <label class="block text-xs font-medium space-y-1"><span>Name</span><input id="c-name" type="text" required placeholder="Your name" class="w-full px-3 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] text-sm" /></label>
-          <label class="block text-xs font-medium space-y-1"><span>Email</span><input id="c-email" type="email" required placeholder="you@company.com" class="w-full px-3 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] text-sm" /></label>
-        </div>
-        <label class="block text-xs font-medium space-y-1"><span>Message</span><textarea id="c-msg" rows="3" required placeholder="Process role, research idea, or collaboration…" class="w-full px-3 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] text-sm"></textarea></label>
-        <button type="submit" class="w-full py-2.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium hover:opacity-90">Send Note (Preview)</button>
-        <p id="c-status" class="text-xs font-mono text-[var(--primary)] min-h-[16px]"></p>
-      </form>
+      <p>For inquiries, connect on LinkedIn.</p>
     </section>
   </main>
 
@@ -496,40 +468,10 @@
     </div>
   </footer>
 
-  <!-- Live Customizer Modal/Drawer -->
-  <div id="ed-backdrop" hidden class="fixed inset-0 bg-black/50 z-50"></div>
-  <aside id="ed-drawer" hidden class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-[var(--card)] border-l border-[var(--border)] z-50 p-6 overflow-y-auto space-y-4">
-    <div class="flex justify-between items-start">
-      <div>
-        <p class="font-mono text-xs text-[var(--primary)]">LIVE CUSTOMIZER</p>
-        <h3 class="text-lg font-bold">Personalize With Your Real Details</h3>
-      </div>
-      <button id="close-ed-btn" type="button" class="px-2 py-1 rounded border border-[var(--border)] text-xs">✕</button>
-    </div>
-    <form id="ed-form" class="space-y-3 text-xs">
-      <label class="block space-y-1"><span>Full Name</span><input id="e-name" class="w-full px-3 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-sm" /></label>
-      <label class="block space-y-1"><span>Eyebrow</span><input id="e-eyebrow" class="w-full px-3 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-sm" /></label>
-      <label class="block space-y-1"><span>Tagline</span><textarea id="e-tagline" rows="2" class="w-full px-3 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-sm"></textarea></label>
-      <label class="block space-y-1"><span>Location</span><input id="e-loc" class="w-full px-3 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-sm" /></label>
-      <label class="block space-y-1"><span>Focus Areas</span><input id="e-focus" class="w-full px-3 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-sm" /></label>
-      <label class="block space-y-1"><span>Bio</span><textarea id="e-bio" rows="3" class="w-full px-3 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-sm"></textarea></label>
-      <label class="block space-y-1"><span>Email</span><input id="e-email" type="email" class="w-full px-3 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-sm" /></label>
-      <label class="flex items-center gap-2 text-[var(--muted-foreground)] pt-1">
-        <input id="e-hide" type="checkbox" /> Hide “Sample Template” notice
-      </label>
-      <div class="flex flex-wrap gap-2 pt-2">
-        <button type="submit" class="px-4 py-2 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">Save</button>
-        <button id="e-export" type="button" class="px-4 py-2 rounded border border-[var(--border)] font-medium">Export JSON</button>
-        <button id="e-reset" type="button" class="px-2 py-2 font-mono text-[var(--muted-foreground)] underline">Reset</button>
-      </div>
-    </form>
-  </aside>
-
   <div id="toast" class="toast-bar fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none px-4 py-2 rounded-full bg-[var(--foreground)] text-[var(--background)] font-mono text-xs z-50"></div>
 
   <script>
     (() => {
-      const KEY = 'rafat_portfolio_artifact_v1';
       const DEF = {
         name: 'Rafat Mahmud',
         eyebrow: 'Chemical Engineering · Process Design',
@@ -540,7 +482,7 @@
         email: 'hello@rafatmahmud.example',
         hideTemplate: false
       };
-      let profile = (() => { try { return { ...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return { ...DEF }; } })();
+      const profile = Object.freeze({ ...DEF });
       const toastEl = document.getElementById('toast');
       function toast(m) {
         toastEl.textContent = m;
@@ -799,11 +741,11 @@
 
       // ---- 3. PFD Map ----
       const STAGES = {
-        feed: ['FEED-100 · Sample Template','Academic Foundations','Editable placeholder','Grounding in transport phenomena, reaction kinetics, thermodynamics, separations, and plant design.',['B.Sc. Chemical Engineering (sample)','Core labs: fluid, heat & mass transfer','Aspen Plus capstone design']],
-        reactor: ['R-101 · Sample Template','Flagship Process Projects','Editable placeholder','Converted lab chemistry into scalable industrial concepts focused on selectivity, energy, and safety.',['Multi-stage reactor train sizing','Automated Python mass/energy balance','Pinch heat integration study']],
-        column: ['T-201 · Sample Template','Industrial Experience','Editable placeholder','Bridged simulation models and real plant steel — troubleshooting bottlenecks and tightening specs.',['Process Engineer / Intern (sample)','Tracked column flooding & fouling','HAZOP walk-downs & SOPs']],
-        exchanger: ['E-301 · Sample Template','Research & Optimization','Editable placeholder','Investigated cleaner pathways across catalysis, heat recovery, carbon capture, and bioprocessing.',['Structured DoE experimentation','GC / FTIR / TGA trace analysis','Technical reports & presentations']],
-        product: ['P-401 · Next Chapter','Recognition & Next Steps','Open to connect','Looking for high-ownership chemical engineering roles where first principles meet sustainability and software.',['Process, R&D & Energy roles','Add honors via Edit Profile','LinkedIn: rafat-mahmud-938883215']]
+        feed: ['FEED-100 · Sample Template','Academic Foundations','Sample entry','Grounding in transport phenomena, reaction kinetics, thermodynamics, separations, and plant design.',['B.Sc. Chemical Engineering (sample)','Core labs: fluid, heat & mass transfer','Aspen Plus capstone design']],
+        reactor: ['R-101 · Sample Template','Flagship Process Projects','Sample entry','Converted lab chemistry into scalable industrial concepts focused on selectivity, energy, and safety.',['Multi-stage reactor train sizing','Automated Python mass/energy balance','Pinch heat integration study']],
+        column: ['T-201 · Sample Template','Industrial Experience','Sample entry','Bridged simulation models and real plant steel — troubleshooting bottlenecks and tightening specs.',['Process Engineer / Intern (sample)','Tracked column flooding & fouling','HAZOP walk-downs & SOPs']],
+        exchanger: ['E-301 · Sample Template','Research & Optimization','Sample entry','Investigated cleaner pathways across catalysis, heat recovery, carbon capture, and bioprocessing.',['Structured DoE experimentation','GC / FTIR / TGA trace analysis','Technical reports & presentations']],
+        product: ['P-401 · Next Chapter','Recognition & Next Steps','Open to connect','Looking for high-ownership chemical engineering roles where first principles meet sustainability and software.',['Process, R&D & Energy roles','Add honors and achievements','LinkedIn: rafat-mahmud-938883215']]
       };
       function showStage(k) {
         const s = STAGES[k];
@@ -975,58 +917,6 @@
         document.querySelectorAll('.pfilter').forEach(x=>x.className=x===b?'pfilter px-3 py-1 rounded-full border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] text-xs font-medium':'pfilter px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] text-xs font-medium');
         drawProjs();
       });
-
-      // ---- 6. Contact & Live Profile Editor ----
-      const ci = ['c-name','c-email','c-msg'].map(id=>document.getElementById(id));
-      ci.forEach(el=>el.addEventListener('input',()=>{
-        let sc=0; if(ci[0].value.trim().length>1)sc+=33; if(ci[1].value.includes('@'))sc+=33; if(ci[2].value.trim().length>8)sc+=34;
-        document.getElementById('tit-bar').style.width=sc+'%';
-        document.getElementById('tit-pct').textContent=sc===100?'100% EQUIV.':sc+'%';
-      }));
-      document.getElementById('contact-form').onsubmit=e=>{
-        e.preventDefault(); document.getElementById('c-status').textContent='Validated! Connect Formspree or LinkedIn to receive live emails.';
-        toast('Equivalence point reached!');
-      };
-      document.getElementById('copy-email-btn').onclick=()=>{ navigator.clipboard?.writeText(profile.email).catch(()=>{}); toast('Copied '+profile.email); };
-
-      const dr=document.getElementById('ed-drawer'), bd=document.getElementById('ed-backdrop');
-      function openEd(){
-        document.getElementById('e-name').value=profile.name;
-        document.getElementById('e-eyebrow').value=profile.eyebrow;
-        document.getElementById('e-tagline').value=profile.tagline;
-        document.getElementById('e-loc').value=profile.location;
-        document.getElementById('e-focus').value=profile.focus;
-        document.getElementById('e-bio').value=profile.bio;
-        document.getElementById('e-email').value=profile.email;
-        document.getElementById('e-hide').checked=!!profile.hideTemplate;
-        dr.hidden=false; bd.hidden=false;
-      }
-      function closeEd(){ dr.hidden=true; bd.hidden=true; }
-      document.getElementById('open-editor-btn').onclick=openEd;
-      document.getElementById('banner-edit-btn').onclick=openEd;
-      document.getElementById('close-ed-btn').onclick=closeEd;
-      bd.onclick=closeEd;
-      document.getElementById('banner-dismiss-btn').onclick=()=>{ document.getElementById('template-bar').hidden=true; };
-      document.getElementById('ed-form').onsubmit=e=>{
-        e.preventDefault();
-        profile={
-          name:document.getElementById('e-name').value.trim()||DEF.name,
-          eyebrow:document.getElementById('e-eyebrow').value.trim()||DEF.eyebrow,
-          tagline:document.getElementById('e-tagline').value.trim()||DEF.tagline,
-          location:document.getElementById('e-loc').value.trim()||DEF.location,
-          focus:document.getElementById('e-focus').value.trim()||DEF.focus,
-          bio:document.getElementById('e-bio').value.trim()||DEF.bio,
-          email:document.getElementById('e-email').value.trim()||DEF.email,
-          hideTemplate:document.getElementById('e-hide').checked
-        };
-        try{localStorage.setItem(KEY,JSON.stringify(profile));}catch{}
-        applyProfile(); drawProjs(); closeEd(); toast('Profile saved locally!');
-      };
-      document.getElementById('e-export').onclick=()=>{
-        const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(profile,null,2)],{type:'application/json'}));
-        a.download='rafat-profile.json'; a.click(); toast('Exported JSON');
-      };
-      document.getElementById('e-reset').onclick=()=>{ profile={...DEF}; try{localStorage.setItem(KEY,JSON.stringify(profile));}catch{} applyProfile(); drawProjs(); closeEd(); toast('Reset to defaults'); };
 
       // Boot
       applyProfile(); resetRx(); tickRx(); drawSkills(); updInsp(); drawFlask(); showStage('feed'); drawMcCabe(); animCol(); drawProjs();
