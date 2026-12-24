@@ -67,12 +67,11 @@
           <span class="text-[var(--success)] font-semibold" id="hse-label">HSE</span>
           <span id="hse-score">100%</span>
         </span>
-        <button id="sound-btn" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-mono hover:border-[var(--foreground)] transition-colors" title="Toggle subtle lab sound cues">SFX: OFF</button>
+        <button id="sound-btn" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-mono hover:border-[var(--foreground)] transition-colors" aria-pressed="true" title="Toggle subtle lab sound cues">SFX: ON</button>
       </div>
     </div>
   </header>
 
-  <div id="template-bar"><p>Career and project entries include sample placeholders.</p></div>
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6">
     <!-- Hero -->
@@ -496,7 +495,6 @@
           const k = el.getAttribute('data-bind');
           if (profile[k] !== undefined) el.textContent = profile[k];
         });
-        document.getElementById('template-bar').hidden = !!profile.hideTemplate;
       }
 
       // Theme-aware canvas palette
@@ -527,11 +525,12 @@
       }
 
       // Opt-in subtle Web Audio
-      let sfx = false, actx = null;
+      let sfx = true, actx = null;
       function beep(f = 620, d = 0.05) {
         if (!sfx) return;
         try {
           actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+          if (actx.state === "suspended") actx.resume().catch(() => {});
           const o = actx.createOscillator(), g = actx.createGain();
           o.frequency.value = f; g.gain.value = 0.03;
           g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + d);
@@ -539,7 +538,7 @@
         } catch {}
       }
       document.getElementById('sound-btn').addEventListener('click', e => {
-        sfx = !sfx; e.currentTarget.textContent = sfx ? 'SFX: ON' : 'SFX: OFF';
+        sfx = !sfx; e.currentTarget.setAttribute('aria-pressed', String(sfx)); e.currentTarget.textContent = sfx ? 'SFX: ON' : 'SFX: OFF';
         if (sfx) beep(720, 0.07);
       });
 
