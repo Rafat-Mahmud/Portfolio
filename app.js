@@ -4,7 +4,6 @@
    ========================================================================== */
 
 (() => {
-  const STORAGE_KEY = "rafat_cheme_profile_v1";
 
   const DEFAULT_PROFILE = {
     name: "Rafat Mahmud",
@@ -13,12 +12,12 @@
       "Turning transport phenomena, reaction kinetics, and thermodynamics into cleaner, sharper, scalable industrial systems.",
     location: "Dhaka, Bangladesh",
     focus: "Simulation · Catalysis · Process Optimization",
-    bio: "Always excited to talk process design, clean energy systems, reaction engineering, and data-driven plant optimization. Reach out directly on LinkedIn or send a quick note below.",
+    bio: "Always excited to talk process design, clean energy systems, reaction engineering, and data-driven plant optimization. Reach out directly on LinkedIn.",
     email: "hello@rafatmahmud.example",
     hideTemplate: false,
   };
 
-  let profile = loadProfile();
+  const profile = Object.freeze({ ...DEFAULT_PROFILE });
 
   // ---- Audio (opt-in subtle synth cues) ----
   let soundOn = false;
@@ -82,19 +81,6 @@
   }
 
   // ---- Profile Persistence & Binding ----
-  function loadProfile() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      return saved ? { ...DEFAULT_PROFILE, ...saved } : { ...DEFAULT_PROFILE };
-    } catch (_) {
-      return { ...DEFAULT_PROFILE };
-    }
-  }
-  function saveProfile() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
-    } catch (_) {}
-  }
   function applyProfile() {
     document.querySelectorAll("[data-bind]").forEach((el) => {
       const key = el.getAttribute("data-bind");
@@ -611,7 +597,7 @@
       body: "Driven by high-ownership process challenges where first-principles chemical engineering, modern software tooling, and sustainability meet real-world impact.",
       highlights: [
         "Available for Process Engineering, R&D, Energy & Optimization roles",
-        "Honors, competitions & leadership societies (add yours via Edit Profile)",
+        "Honors, competitions & leadership societies (replace with your own details)",
         "Connect anytime via LinkedIn: rafat-mahmud-938883215",
       ],
     },
@@ -1256,33 +1242,8 @@
   });
 
   // =========================================================================
-  // 6. CONTACT TITRATION, THEME, SOUND & LIVE EDITOR DRAWER
+  // 6. THEME AND SOUND
   // =========================================================================
-  const cInputs = ["c-name", "c-email", "c-message"].map((id) => document.getElementById(id));
-  function updateTitration() {
-    let score = 0;
-    if (cInputs[0].value.trim().length > 1) score += 33;
-    if (cInputs[1].value.includes("@")) score += 33;
-    if (cInputs[2].value.trim().length > 8) score += 34;
-    const fill = document.getElementById("titration-fill");
-    fill.style.width = `${score}%`;
-    fill.classList.toggle("ready", score === 100);
-    document.getElementById("titration-pct").textContent = score === 100 ? "100% EQUIV." : `${score}%`;
-  }
-  cInputs.forEach((el) => el.addEventListener("input", updateTitration));
-
-  document.getElementById("contact-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const status = document.getElementById("form-status");
-    status.textContent = "Preview mode: message validated! Connect Formspree or LinkedIn to receive live emails.";
-    chime(820, 0.14, "triangle", 0.04);
-    toast("Equivalence point reached — message ready!");
-  });
-
-  document.getElementById("copy-email-btn").addEventListener("click", () => {
-    navigator.clipboard?.writeText(profile.email).catch(() => {});
-    toast(`Copied ${profile.email}`);
-  });
 
   // Theme toggle
   const themeToggle = document.getElementById("theme-toggle");
@@ -1306,70 +1267,6 @@
     toast(soundOn ? "Lab audio ON" : "Lab audio muted");
   });
 
-  // Editor Drawer
-  const drawer = document.getElementById("editor-drawer");
-  const backdrop = document.getElementById("editor-backdrop");
-  function openEditor() {
-    document.getElementById("ed-name").value = profile.name;
-    document.getElementById("ed-eyebrow").value = profile.eyebrow;
-    document.getElementById("ed-tagline").value = profile.tagline;
-    document.getElementById("ed-location").value = profile.location;
-    document.getElementById("ed-focus").value = profile.focus;
-    document.getElementById("ed-bio").value = profile.bio;
-    document.getElementById("ed-email").value = profile.email;
-    document.getElementById("ed-hide-template").checked = !!profile.hideTemplate;
-    drawer.hidden = false;
-    backdrop.hidden = false;
-  }
-  function closeEditor() {
-    drawer.hidden = true;
-    backdrop.hidden = true;
-  }
-  document.getElementById("open-editor-btn").addEventListener("click", openEditor);
-  document.getElementById("banner-edit-btn").addEventListener("click", openEditor);
-  document.getElementById("close-editor-btn").addEventListener("click", closeEditor);
-  backdrop.addEventListener("click", closeEditor);
-  document.getElementById("banner-dismiss-btn").addEventListener("click", () => {
-    document.getElementById("template-bar").hidden = true;
-  });
-
-  document.getElementById("profile-editor-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    profile = {
-      name: document.getElementById("ed-name").value.trim() || DEFAULT_PROFILE.name,
-      eyebrow: document.getElementById("ed-eyebrow").value.trim() || DEFAULT_PROFILE.eyebrow,
-      tagline: document.getElementById("ed-tagline").value.trim() || DEFAULT_PROFILE.tagline,
-      location: document.getElementById("ed-location").value.trim() || DEFAULT_PROFILE.location,
-      focus: document.getElementById("ed-focus").value.trim() || DEFAULT_PROFILE.focus,
-      bio: document.getElementById("ed-bio").value.trim() || DEFAULT_PROFILE.bio,
-      email: document.getElementById("ed-email").value.trim() || DEFAULT_PROFILE.email,
-      hideTemplate: document.getElementById("ed-hide-template").checked,
-    };
-    saveProfile();
-    applyProfile();
-    renderProjects(activeProjectCat);
-    closeEditor();
-    toast("Profile updated locally!");
-  });
-
-  document.getElementById("export-json-btn").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(profile, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "rafat-portfolio-profile.json";
-    a.click();
-    toast("Exported profile JSON");
-  });
-
-  document.getElementById("reset-profile-btn").addEventListener("click", () => {
-    profile = { ...DEFAULT_PROFILE };
-    saveProfile();
-    applyProfile();
-    renderProjects(activeProjectCat);
-    closeEditor();
-    toast("Reset to sample defaults");
-  });
-
   // Resize handling
   window.addEventListener("resize", () => {
     reactor.catSites = [];
@@ -1389,5 +1286,4 @@
   drawMcCabe();
   animateColumn();
   renderProjects("all");
-  updateTitration();
 })();
