@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rafat Mahmud — Chemical Engineer Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121518'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='700' text-anchor='middle' fill='%23f7f6f2'%3ERm%3C/text%3E%3C/svg%3E" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .pipe-flow {
+      stroke-dasharray: 8 10;
+      animation: flowDash 1.6s linear infinite;
+    }
+    @keyframes flowDash {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+    .bubble-anim { animation: rise 4.2s linear infinite; }
+    .bubble-anim-2 { animation: rise 3.1s linear infinite 1.1s; }
+    .bubble-anim-3 { animation: rise 5.0s linear infinite 0.5s; }
+    @keyframes rise {
+      0% { transform: translateY(0px); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.55; }
+      100% { transform: translateY(-135px); opacity: 0; }
+    }
+    input[type="range"] {
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .pfd-node { cursor: pointer; transition: transform 0.15s ease; }
+    .pfd-node:hover rect, .pfd-node:hover circle { stroke: var(--primary); }
+    .pfd-node.active rect, .pfd-node.active circle {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+      fill: color-mix(in srgb, var(--primary) 12%, var(--card));
+    }
+    .el-tile { transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.2s ease; }
+    .el-tile:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .el-tile.selected { border-color: var(--foreground); box-shadow: inset 0 0 0 1px var(--foreground); }
+    .toast-bar {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Sticky Minimal Header -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap">
+        <span class="w-7 h-7 rounded-md border border-[var(--foreground)] grid place-items-center font-mono text-xs font-semibold">Rm</span>
+        <span data-bind="name">Rafat Mahmud</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-5 text-sm text-[var(--muted-foreground)]" aria-label="Sections">
+        <a href="#sandbox" class="hover:text-[var(--foreground)] transition-colors">Kinetics</a>
+        <a href="#skills" class="hover:text-[var(--foreground)] transition-colors">Elements</a>
+        <a href="#process-map" class="hover:text-[var(--foreground)] transition-colors">Process Map</a>
+        <a href="#mini-labs" class="hover:text-[var(--foreground)] transition-colors">Mini-Labs</a>
+        <a href="#projects" class="hover:text-[var(--foreground)] transition-colors">Projects</a>
+        <a href="#contact" class="hover:text-[var(--foreground)] transition-colors">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <span id="hse-chip" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--card)] text-xs font-mono tabular">
+          <span class="text-[var(--success)] font-semibold" id="hse-label">HSE</span>
+          <span id="hse-score">100%</span>
+        </span>
+        <button id="sound-btn" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-mono hover:border-[var(--foreground)] transition-colors" title="Toggle subtle lab sound cues">SFX: OFF</button>
+        <button id="open-editor-btn" type="button" class="px-3 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:bg-[var(--content)] transition-colors">Edit Profile</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editable Notice Strip -->
+  <div id="template-bar" class="border-b border-[var(--card-border)] bg-[var(--content)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <span><strong class="text-[var(--foreground)]">Sample template preview:</strong> LinkedIn requires sign-in, so career &amp; project items are editable placeholders. Click <strong class="text-[var(--foreground)]">Edit Profile</strong> to personalize live.</span>
+      <div class="flex items-center gap-4">
+        <button id="banner-edit-btn" type="button" class="text-[var(--link)] underline underline-offset-2 font-medium">Customize</button>
+        <button id="banner-dismiss-btn" type="button" class="hover:text-[var(--foreground)]">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6">
+    <!-- Hero -->
+    <section id="top" class="py-12 sm:py-16 border-b border-[var(--border)] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-[var(--primary)] font-semibold" data-bind="eyebrow">Chemical Engineering · Process Design</p>
+        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.02]" data-bind="name">Rafat Mahmud</h1>
+        <p class="text-base sm:text-lg text-[var(--muted-foreground)] max-w-xl leading-relaxed" data-bind="tagline">
+          Turning transport phenomena, reaction kinetics, and thermodynamics into cleaner, sharper, scalable industrial systems.
+        </p>
+        <p class="font-mono text-xs text-[var(--muted-foreground)]">
+          <span data-bind="location">Dhaka, Bangladesh</span> · <span data-bind="focus">Simulation · Catalysis · Process Optimization</span>
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#sandbox" class="px-4 py-2.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium hover:opacity-90 transition-opacity">Fire Up the Reactor</a>
+          <a href="#mini-labs" class="px-4 py-2.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-sm font-medium hover:bg-[var(--content)] transition-colors">Play Mini-Labs</a>
+          <a href="https://www.linkedin.com/in/rafat-mahmud-938883215" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-[var(--link)] underline underline-offset-4 px-1">LinkedIn ↗</a>
+        </div>
+      </div>
+
+      <!-- Animated Vector Micro-Distillation Bench -->
+      <div class="lg:col-span-5">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5">
+          <svg viewBox="0 0 360 245" class="w-full h-auto block" role="img" aria-label="Animated micro-distillation column schematic">
+            <!-- Base bench -->
+            <line x1="28" y1="214" x2="332" y2="214" stroke="var(--border)" stroke-width="2" />
+            <!-- Stand & clamps -->
+            <rect x="74" y="34" width="6" height="180" rx="3" fill="var(--border)" />
+            <rect x="52" y="206" width="118" height="8" rx="2" fill="var(--muted-foreground)" opacity="0.5" />
+            <line x1="77" y1="84" x2="108" y2="84" stroke="var(--muted-foreground)" stroke-width="3" />
+            <line x1="77" y1="154" x2="108" y2="154" stroke="var(--muted-foreground)" stroke-width="3" />
+            <!-- Distillation column body -->
+            <rect x="108" y="42" width="46" height="150" rx="23" fill="color-mix(in srgb, var(--primary) 10%, var(--background))" stroke="var(--foreground)" stroke-width="2" />
+            <!-- Trays inside -->
+            <line x1="115" y1="76" x2="144" y2="76" stroke="var(--muted-foreground)" stroke-width="1.3" />
+            <line x1="120" y1="100" x2="148" y2="100" stroke="var(--muted-foreground)" stroke-width="1.3" />
+            <line x1="115" y1="124" x2="144" y2="124" stroke="var(--muted-foreground)" stroke-width="1.3" />
+            <line x1="120" y1="148" x2="148" y2="148" stroke="var(--muted-foreground)" stroke-width="1.3" />
+            <line x1="115" y1="170" x2="144" y2="170" stroke="var(--muted-foreground)" stroke-width="1.3" />
+            <!-- Animated rising vapor bubbles -->
+            <circle cx="126" cy="184" r="3" fill="var(--primary)" class="bubble-anim" />
+            <circle cx="136" cy="184" r="2.4" fill="var(--primary)" class="bubble-anim-2" />
+            <circle cx="131" cy="184" r="2.8" fill="var(--chart-2)" class="bubble-anim-3" />
+            <!-- Overhead vapor line -->
+            <path d="M 131 42 L 131 24 Q 131 18 139 18 L 210 18 Q 218 18 218 26 L 218 46" fill="none" stroke="var(--foreground)" stroke-width="2" />
+            <path d="M 131 42 L 131 24 Q 131 18 139 18 L 210 18 Q 218 18 218 26 L 218 46" fill="none" stroke="var(--primary)" stroke-width="2" class="pipe-flow" />
+            <!-- Spiral Graham condenser -->
+            <rect x="200" y="46" width="36" height="92" rx="10" fill="color-mix(in srgb, var(--chart-2) 8%, var(--background))" stroke="var(--foreground)" stroke-width="1.8" />
+            <path d="M 218 52 C 204 60, 232 68, 218 76 C 204 84, 232 92, 218 100 C 204 108, 232 116, 218 124 C 208 130, 218 134, 218 138" fill="none" stroke="var(--chart-2)" stroke-width="1.8" />
+            <!-- Distillate delivery tube to flask -->
+            <path d="M 218 138 L 218 150 Q 218 156 226 156 L 266 156 Q 274 156 274 164 L 274 176" fill="none" stroke="var(--foreground)" stroke-width="1.8" />
+            <!-- Receiving volumetric flask -->
+            <path d="M 266 138 L 282 138 L 282 166 L 306 206 Q 308 212 300 212 L 248 212 Q 240 212 242 206 L 266 166 Z" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.8" />
+            <path d="M 250 192 Q 274 186 298 192 L 305 206 Q 307 211 299 211 L 249 211 Q 241 211 243 206 Z" fill="color-mix(in srgb, var(--primary) 35%, transparent)" />
+            <!-- Minimal technical callouts -->
+            <text x="131" y="232" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" class="font-mono">T-101 Column</text>
+            <text x="274" y="232" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" class="font-mono">96% xD</text>
+            <text x="218" y="34" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" class="font-mono">Condenser</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: Live Reaction Chamber -->
+    <section id="sandbox" class="py-14 border-b border-[var(--border)] space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)] mb-1">01 / Interactive Kinetics</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Live Reaction Chamber</h2>
+        </div>
+        <p class="text-sm text-[var(--muted-foreground)] max-w-lg">
+          Real-time Arrhenius collision simulator for <span class="font-mono text-[var(--foreground)]">A + B → C + ΔH</span>. Click inside the vessel to inject molecules, switch on the catalyst bed, or trigger thermal runaway.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+        <div class="lg:col-span-8 relative border-b lg:border-b-0 lg:border-r border-[var(--border)] bg-[var(--background)]">
+          <canvas id="reactor-canvas" class="w-full h-[360px] block cursor-crosshair" aria-label="Interactive Arrhenius reaction kinetics simulation"></canvas>
+          <div class="absolute top-3 left-4 right-4 flex justify-between text-xs font-mono pointer-events-none">
+            <span id="reactor-status" class="font-semibold text-[var(--primary)]">STEADY STATE</span>
+            <span class="text-[var(--muted-foreground)]">Click vessel to inject A + B</span>
+          </div>
+          <div id="reactor-alert" hidden class="absolute bottom-3 left-3 right-3 px-3 py-2.5 rounded-lg border border-[var(--error)] bg-[var(--card)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[var(--error)]">
+            <span class="font-semibold">WARNING: ΔT/dt EXCEEDED — THERMAL RUNAWAY</span>
+            <button id="quench-btn" type="button" class="px-3 py-1 rounded border border-[var(--error)] bg-[var(--error)]/10 font-semibold hover:bg-[var(--error)]/20">Quench with N₂</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 p-5 flex flex-col justify-between gap-5">
+          <div class="grid grid-cols-2 gap-3 pb-4 border-b border-[var(--card-border)]">
+            <div><div class="text-xs text-[var(--muted-foreground)]">Conversion X<sub>A</sub></div><div id="m-conv" class="font-mono text-lg font-semibold tabular">0.0%</div></div>
+            <div><div class="text-xs text-[var(--muted-foreground)]">Temp T</div><div id="m-temp" class="font-mono text-lg font-semibold tabular">360 K</div></div>
+            <div><div class="text-xs text-[var(--muted-foreground)]">Rate k(T)</div><div id="m-rate" class="font-mono text-lg font-semibold tabular">0.00 s⁻¹</div></div>
+            <div><div class="text-xs text-[var(--muted-foreground)]">Yield C</div><div id="m-yield" class="font-mono text-lg font-semibold tabular">0 mol</div></div>
+          </div>
+
+          <div class="space-y-4 text-xs">
+            <label class="block space-y-1.5">
+              <span class="flex justify-between"><span>Temperature</span><span id="temp-val" class="font-mono text-[var(--primary)] font-semibold">360 K</span></span>
+              <input id="temp-slider" type="range" min="250" max="850" step="5" value="360" class="w-full" />
+            </label>
+            <label class="block space-y-1.5">
+              <span class="flex justify-between"><span>Piston Compression (P)</span><span id="press-val" class="font-mono text-[var(--primary)] font-semibold">1.0 bar</span></span>
+              <input id="press-slider" type="range" min="1.0" max="3.0" step="0.1" value="1.0" class="w-full" />
+            </label>
+            <div class="flex flex-wrap gap-2">
+              <button id="cat-btn" type="button" aria-pressed="false" class="flex-1 px-3 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] font-medium hover:bg-[var(--content)]">Catalyst: <strong id="cat-state">OFF</strong></button>
+              <button id="runaway-btn" type="button" class="flex-1 px-3 py-2 rounded-md border border-[var(--error)]/60 text-[var(--error)] bg-[var(--background)] font-medium hover:bg-[var(--error)]/10">Runaway</button>
+            </div>
+            <div class="flex justify-between items-center pt-1 font-mono">
+              <button id="inject-btn" type="button" class="text-[var(--link)] underline underline-offset-2">+ Inject 12 mol</button>
+              <button id="reset-rx-btn" type="button" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Reset Vessel</button>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap gap-3 text-xs font-mono text-[var(--muted-foreground)]">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[var(--primary)]"></span>A</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[var(--foreground)]"></span>B</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[var(--warning)]"></span>C</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full border-2 border-[var(--chart-2)]"></span>Cat</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: Periodic Table of Skills + Synthesis Flask -->
+    <section id="skills" class="py-14 border-b border-[var(--border)] space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)] mb-1">02 / Elemental Matrix</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Periodic Table of Capabilities</h2>
+        </div>
+        <p class="text-sm text-[var(--muted-foreground)] max-w-lg">
+          Click any tile to inspect its role, then mix <strong class="text-[var(--foreground)]">two elements</strong> in the Synthesis Flask to discover compound capabilities.
+        </p>
+      </div>
+
+      <div id="skill-filters" class="flex flex-wrap gap-2 overflow-x-auto pb-1">
+        <button data-domain="all" class="filter-btn px-3 py-1.5 rounded-full border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] text-xs font-medium">All</button>
+        <button data-domain="simulation" class="filter-btn px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] text-xs font-medium">Simulation</button>
+        <button data-domain="transport" class="filter-btn px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] text-xs font-medium">Transport</button>
+        <button data-domain="compute" class="filter-btn px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] text-xs font-medium">Compute &amp; Control</button>
+        <button data-domain="sustainability" class="filter-btn px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] text-xs font-medium">Safety &amp; Energy</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="periodic-grid" class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+        <aside class="lg:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-lg border border-[var(--border)] bg-[var(--content)] flex flex-col items-center justify-center shrink-0">
+              <span id="i-num" class="font-mono text-xs text-[var(--muted-foreground)] leading-none">01</span>
+              <span id="i-sym" class="text-xl font-bold tracking-tight leading-tight">As</span>
+            </div>
+            <div class="min-w-0">
+              <p id="i-domain" class="font-mono text-xs text-[var(--primary)] uppercase tracking-wide">Process Simulation</p>
+              <h3 id="i-name" class="text-lg font-bold tracking-tight truncate">Aspen Plus</h3>
+            </div>
+          </div>
+          <p id="i-desc" class="text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+          <dl class="grid grid-cols-3 gap-2 text-xs font-mono pt-1">
+            <div><dt class="text-[var(--muted-foreground)]">Mass</dt><dd id="i-mass" class="font-semibold mt-0.5">—</dd></div>
+            <div><dt class="text-[var(--muted-foreground)]">Phase</dt><dd id="i-phase" class="font-semibold mt-0.5">—</dd></div>
+            <div><dt class="text-[var(--muted-foreground)]">Unit</dt><dd id="i-unit" class="font-semibold mt-0.5">—</dd></div>
+          </dl>
+          <button id="mix-btn" type="button" class="w-full py-2 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:border-[var(--primary)] transition-colors">+ Add to Synthesis Flask</button>
+
+          <div class="pt-4 border-t border-[var(--card-border)] space-y-2.5">
+            <div class="flex justify-between items-center text-xs font-mono">
+              <span class="text-[var(--muted-foreground)] font-semibold">SYNTHESIS FLASK</span>
+              <button id="clear-flask-btn" type="button" class="text-[var(--link)] underline">Clear</button>
+            </div>
+            <div id="flask-slots" class="min-h-[30px] flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--muted-foreground)]">Select two elements…</div>
+            <div id="flask-result" hidden class="p-3 rounded-lg bg-[var(--content)] border-l-2 border-[var(--primary)] text-xs space-y-1"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 03: Interactive Process Flow Diagram -->
+    <section id="process-map" class="py-14 border-b border-[var(--border)] space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)] mb-1">03 / Process Flow Diagram</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Career Journey as a PFD</h2>
+        </div>
+        <p class="text-sm text-[var(--muted-foreground)] max-w-lg">
+          Click any unit operation along the piping stream to inspect milestones (sample placeholders ready for your real LinkedIn details).
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 overflow-x-auto">
+        <svg viewBox="0 0 980 202" class="w-full min-w-[680px] h-auto block" role="img" aria-label="Interactive Process Flow Diagram">
+          <g fill="none" stroke-width="2">
+            <path d="M 140 90 L 228 90 M 348 90 L 438 90 M 538 90 L 636 90 M 756 90 L 844 90" stroke="var(--border)" />
+            <path d="M 140 90 L 228 90 M 348 90 L 438 90 M 538 90 L 636 90 M 756 90 L 844 90" stroke="var(--primary)" class="pipe-flow" />
+          </g>
+          <g font-size="12" fill="var(--muted-foreground)" class="font-mono" text-anchor="middle">
+            <text x="184" y="76">S-101</text><text x="393" y="76">S-201</text><text x="587" y="76">S-301</text><text x="800" y="76">S-401</text>
+          </g>
+
+          <g class="pfd-node active" data-stage="feed" tabindex="0" role="button">
+            <rect x="40" y="48" width="100" height="84" rx="10" fill="var(--background)" stroke="var(--border)" stroke-width="1.8" />
+            <polygon points="82,78 106,90 82,102" fill="var(--muted-foreground)" />
+            <text x="90" y="154" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)" class="font-mono">FEED-100</text>
+            <text x="90" y="172" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Education</text>
+          </g>
+
+          <g class="pfd-node" data-stage="reactor" tabindex="0" role="button">
+            <rect x="228" y="38" width="120" height="104" rx="16" fill="var(--background)" stroke="var(--border)" stroke-width="1.8" />
+            <line x1="250" y1="74" x2="326" y2="74" stroke="var(--muted-foreground)" stroke-width="1.6" />
+            <line x1="288" y1="58" x2="288" y2="108" stroke="var(--muted-foreground)" stroke-width="1.6" />
+            <line x1="268" y1="108" x2="308" y2="108" stroke="var(--muted-foreground)" stroke-width="2.4" />
+            <text x="288" y="162" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)" class="font-mono">R-101</text>
+            <text x="288" y="180" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Projects</text>
+          </g>
+
+          <g class="pfd-node" data-stage="column" tabindex="0" role="button">
+            <rect x="438" y="24" width="100" height="132" rx="40" fill="var(--background)" stroke="var(--border)" stroke-width="1.8" />
+            <line x1="458" y1="60" x2="518" y2="60" stroke="var(--muted-foreground)" stroke-width="1.5" />
+            <line x1="458" y1="84" x2="518" y2="84" stroke="var(--muted-foreground)" stroke-width="1.5" />
+            <line x1="458" y1="108" x2="518" y2="108" stroke="var(--muted-foreground)" stroke-width="1.5" />
+            <text x="488" y="176" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)" class="font-mono">T-201</text>
+            <text x="488" y="194" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Experience</text>
+          </g>
+
+          <g class="pfd-node" data-stage="exchanger" tabindex="0" role="button">
+            <circle cx="696" cy="90" r="56" fill="var(--background)" stroke="var(--border)" stroke-width="1.8" />
+            <path d="M 652 90 L 674 90 L 688 68 L 706 112 L 720 90 L 740 90" fill="none" stroke="var(--muted-foreground)" stroke-width="1.8" />
+            <text x="696" y="166" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)" class="font-mono">E-301</text>
+            <text x="696" y="184" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Research</text>
+          </g>
+
+          <g class="pfd-node" data-stage="product" tabindex="0" role="button">
+            <rect x="844" y="48" width="102" height="84" rx="12" fill="var(--background)" stroke="var(--border)" stroke-width="1.8" />
+            <path d="M 846 102 Q 870 94 895 102 T 944 102 L 944 122 Q 944 130 936 130 L 854 130 Q 846 130 846 122 Z" fill="color-mix(in srgb, var(--primary) 22%, transparent)" />
+            <text x="895" y="154" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)" class="font-mono">P-401</text>
+            <text x="895" y="172" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Next</text>
+          </g>
+        </svg>
+      </div>
+
+      <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-3">
+        <div class="flex flex-wrap justify-between items-baseline gap-2">
+          <div>
+            <p id="s-tag" class="font-mono text-xs text-[var(--primary)]">FEED-100 · Sample Template</p>
+            <h3 id="s-title" class="text-xl font-bold tracking-tight">Academic Foundations</h3>
+          </div>
+          <span id="s-period" class="font-mono text-xs text-[var(--muted-foreground)]">Editable placeholder</span>
+        </div>
+        <p id="s-body" class="text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed"></p>
+        <ul id="s-list" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm pt-2 list-disc pl-5"></ul>
+      </article>
+    </section>
+
+    <!-- 04: Interactive Unit-Operation Mini-Labs -->
+    <section id="mini-labs" class="py-14 border-b border-[var(--border)] space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)] mb-1">04 / Interactive Lab Bench</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Real Unit-Operation Mini-Labs</h2>
+        </div>
+        <p class="text-sm text-[var(--muted-foreground)] max-w-lg">
+          Play with real equations — hit optimal distillation cost, tune a thermal PID loop, or sweep CO₂ past its critical point.
+        </p>
+      </div>
+
+      <div class="flex gap-2 overflow-x-auto border-b border-[var(--card-border)] pb-2">
+        <button data-lab="distill" class="lab-tab px-3.5 py-2 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-semibold whitespace-nowrap">McCabe–Thiele Distillation</button>
+        <button data-lab="pid" class="lab-tab px-3.5 py-2 rounded-md border border-transparent text-[var(--muted-foreground)] text-xs font-medium whitespace-nowrap">PID Thermal Controller</button>
+        <button data-lab="vdw" class="lab-tab px-3.5 py-2 rounded-md border border-transparent text-[var(--muted-foreground)] text-xs font-medium whitespace-nowrap">Real Gas (Van der Waals)</button>
+      </div>
+
+      <!-- Lab 1: Distillation -->
+      <div id="lab-distill" class="lab-panel grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-6 rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+          <canvas id="mccabe-canvas" class="w-full h-[320px] block"></canvas>
+        </div>
+        <div class="lg:col-span-2 rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+          <canvas id="col-canvas" class="w-full h-[220px] lg:h-[320px] block"></canvas>
+        </div>
+        <div class="lg:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col justify-between gap-4">
+          <div id="mt-goal" class="px-3 py-2 rounded-md bg-[var(--content)] text-xs flex items-center gap-2">
+            <span class="font-mono font-semibold text-[var(--warning)]" id="mt-goal-tag">GOAL</span>
+            <span id="mt-goal-msg">Hit x<sub>D</sub>=96% with N ≤ 14 trays &amp; R ≤ 2.2×R<sub>min</sub></span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs font-mono">
+            <div><div class="text-[var(--muted-foreground)]">Trays (N)</div><div id="mt-n" class="text-base font-semibold tabular">—</div></div>
+            <div><div class="text-[var(--muted-foreground)]">R<sub>min</sub></div><div id="mt-rmin" class="text-base font-semibold tabular">—</div></div>
+            <div><div class="text-[var(--muted-foreground)]">R / R<sub>min</sub></div><div id="mt-rr" class="text-base font-semibold tabular">—</div></div>
+            <div><div class="text-[var(--muted-foreground)]">Cost Index</div><div id="mt-cost" class="text-base font-semibold tabular">—</div></div>
+          </div>
+          <div class="space-y-3 text-xs">
+            <label class="block space-y-1"><span class="flex justify-between"><span>Reflux Ratio (R)</span><span id="r-val" class="font-mono text-[var(--primary)]">2.10</span></span><input id="r-slider" type="range" min="0.8" max="6.0" step="0.05" value="2.1" class="w-full" /></label>
+            <label class="block space-y-1"><span class="flex justify-between"><span>Feed Quality (q)</span><span id="q-val" class="font-mono text-[var(--primary)]">1.00</span></span><input id="q-slider" type="range" min="0.2" max="1.4" step="0.05" value="1.0" class="w-full" /></label>
+            <label class="block space-y-1"><span class="flex justify-between"><span>Volatility (α)</span><span id="a-val" class="font-mono text-[var(--primary)]">2.60</span></span><input id="a-slider" type="range" min="1.6" max="4.0" step="0.1" value="2.6" class="w-full" /></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab 2: PID -->
+      <div id="lab-pid" hidden class="lab-panel grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-8 rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+          <canvas id="pid-canvas" class="w-full h-[320px] block"></canvas>
+        </div>
+        <div class="lg:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col justify-between gap-4">
+          <div id="pid-goal" class="px-3 py-2 rounded-md bg-[var(--content)] text-xs flex items-center gap-2">
+            <span class="font-mono font-semibold text-[var(--warning)]" id="pid-goal-tag">GOAL</span>
+            <span id="pid-goal-msg">Overshoot &lt; 5% &amp; error &lt; 1°C</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs font-mono">
+            <div><div class="text-[var(--muted-foreground)]">Overshoot</div><div id="pid-ov" class="text-base font-semibold tabular">—</div></div>
+            <div><div class="text-[var(--muted-foreground)]">Final Error</div><div id="pid-err" class="text-base font-semibold tabular">—</div></div>
+            <div><div class="text-[var(--muted-foreground)]">Settling</div><div id="pid-set" class="text-base font-semibold tabular">—</div></div>
+            <div><div class="text-[var(--muted-foreground)]">Peak</div><div id="pid-pk" class="text-base font-semibold tabular">—</div></div>
+          </div>
+          <div class="space-y-3 text-xs">
+            <label class="block space-y-1"><span class="flex justify-between"><span>K<sub>p</sub></span><span id="kp-val" class="font-mono text-[var(--primary)]">2.2</span></span><input id="kp-slider" type="range" min="0.2" max="8" step="0.1" value="2.2" class="w-full" /></label>
+            <label class="block space-y-1"><span class="flex justify-between"><span>K<sub>i</sub></span><span id="ki-val" class="font-mono text-[var(--primary)]">0.65</span></span><input id="ki-slider" type="range" min="0" max="2.5" step="0.05" value="0.65" class="w-full" /></label>
+            <label class="block space-y-1"><span class="flex justify-between"><span>K<sub>d</sub></span><span id="kd-val" class="font-mono text-[var(--primary)]">1.4</span></span><input id="kd-slider" type="range" min="0" max="5" step="0.1" value="1.4" class="w-full" /></label>
+            <div class="flex items-center justify-between pt-1">
+              <button id="pid-dist-btn" type="button" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)] text-xs">Cold Pulse: OFF</button>
+              <button id="pid-auto-btn" type="button" class="font-mono text-[var(--link)] underline">Auto-Tune</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab 3: Van der Waals -->
+      <div id="lab-vdw" hidden class="lab-panel grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-8 rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+          <canvas id="vdw-canvas" class="w-full h-[320px] block"></canvas>
+        </div>
+        <div class="lg:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col justify-between gap-4">
+          <div class="px-3 py-2 rounded-md bg-[var(--content)] text-xs flex items-center gap-2">
+            <span class="font-mono font-semibold text-[var(--primary)]">CO₂</span>
+            <span id="vdw-phase">Supercritical Fluid (T &gt; T<sub>c</sub>)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs font-mono">
+            <div><div class="text-[var(--muted-foreground)]">Temp T</div><div id="vdw-t" class="text-base font-semibold tabular">310 K</div></div>
+            <div><div class="text-[var(--muted-foreground)]">Reduced T<sub>r</sub></div><div id="vdw-tr" class="text-base font-semibold tabular">1.02</div></div>
+            <div><div class="text-[var(--muted-foreground)]">T<sub>c</sub></div><div class="text-base font-semibold tabular">304.2 K</div></div>
+            <div><div class="text-[var(--muted-foreground)]">P<sub>c</sub></div><div class="text-base font-semibold tabular">73.8 bar</div></div>
+          </div>
+          <label class="block space-y-1 text-xs">
+            <span class="flex justify-between"><span>Isotherm Temperature</span><span id="vdw-val" class="font-mono text-[var(--primary)]">310 K</span></span>
+            <input id="vdw-slider" type="range" min="255" max="365" step="1" value="310" class="w-full" />
+          </label>
+          <p class="text-xs text-[var(--muted-foreground)]">Solid = real CO₂ Van der Waals curve; dashed = Ideal Gas. Slide below 304.2 K to reveal the vapor-liquid loop.</p>
+          <button id="vdw-snap-btn" type="button" class="text-left font-mono text-xs text-[var(--link)] underline">Snap to Critical Point (304.2 K)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: Lab Notebook Projects -->
+    <section id="projects" class="py-14 border-b border-[var(--border)] space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)] mb-1">05 / Lab Notebook</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Selected Engineering Studies</h2>
+        </div>
+        <div id="proj-filters" class="flex flex-wrap gap-2">
+          <button data-cat="all" class="pfilter px-3 py-1 rounded-full border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] text-xs font-medium">All</button>
+          <button data-cat="Sustainability" class="pfilter px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] text-xs font-medium">Sustainability</button>
+          <button data-cat="Simulation" class="pfilter px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] text-xs font-medium">Simulation</button>
+          <button data-cat="Control & AI" class="pfilter px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] text-xs font-medium">Control &amp; AI</button>
+        </div>
+      </div>
+      <div id="proj-list" class="border-t border-[var(--border)]"></div>
+    </section>
+
+    <!-- 06: Contact -->
+    <section id="contact" class="py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-6 space-y-4">
+        <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">06 / Open Stream</p>
+        <h2 class="text-3xl font-bold tracking-tight">Let’s build something worth scaling.</h2>
+        <p class="text-sm text-[var(--muted-foreground)] max-w-md leading-relaxed" data-bind="bio">
+          Always excited to talk process design, clean energy systems, reaction engineering, and data-driven plant optimization. Reach out directly on LinkedIn or send a quick note below.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="https://www.linkedin.com/in/rafat-mahmud-938883215" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium hover:opacity-90">Connect on LinkedIn ↗</a>
+          <button id="copy-email-btn" type="button" class="px-4 py-2.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-sm font-medium hover:bg-[var(--content)]">Copy Email</button>
+        </div>
+      </div>
+
+      <form id="contact-form" class="lg:col-span-6 rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-4">
+        <div class="space-y-1.5">
+          <div class="flex justify-between font-mono text-xs">
+            <span class="text-[var(--muted-foreground)]">TITRATION READINESS</span>
+            <span id="tit-pct" class="text-[var(--primary)] font-semibold">0%</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+            <div id="tit-bar" class="h-full w-0 bg-[var(--primary)] transition-all duration-300"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-xs font-medium space-y-1"><span>Name</span><input id="c-name" type="text" required placeholder="Your name" class="w-full px-3 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] text-sm" /></label>
+          <label class="block text-xs font-medium space-y-1"><span>Email</span><input id="c-email" type="email" required placeholder="you@company.com" class="w-full px-3 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] text-sm" /></label>
+        </div>
+        <label class="block text-xs font-medium space-y-1"><span>Message</span><textarea id="c-msg" rows="3" required placeholder="Process role, research idea, or collaboration…" class="w-full px-3 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] text-sm"></textarea></label>
+        <button type="submit" class="w-full py-2.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium hover:opacity-90">Send Note (Preview)</button>
+        <p id="c-status" class="text-xs font-mono text-[var(--primary)] min-h-[16px]"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="border-t border-[var(--border)] py-6 mt-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap justify-between gap-2 text-xs font-mono text-[var(--muted-foreground)]">
+      <span>© 2026 <span data-bind="name">Rafat Mahmud</span></span>
+      <span>Powered by real chemical engineering physics</span>
+    </div>
+  </footer>
+
+  <!-- Live Customizer Modal/Drawer -->
+  <div id="ed-backdrop" hidden class="fixed inset-0 bg-black/50 z-50"></div>
+  <aside id="ed-drawer" hidden class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-[var(--card)] border-l border-[var(--border)] z-50 p-6 overflow-y-auto space-y-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <p class="font-mono text-xs text-[var(--primary)]">LIVE CUSTOMIZER</p>
+        <h3 class="text-lg font-bold">Personalize With Your Real Details</h3>
+      </div>
+      <button id="close-ed-btn" type="button" class="px-2 py-1 rounded border border-[var(--border)] text-xs">✕</button>
+    </div>
+    <form id="ed-form" class="space-y-3 text-xs">
+      <label class="block space-y-1"><span>Full Name</span><input id="e-name" class="w-full px-3 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-sm" /></label>
+      <label class="block space-y-1"><span>Eyebrow</span><input id="e-eyebrow" class="w-full px-3 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-sm" /></label>
+      <label class="block space-y-1"><span>Tagline</span><textarea id="e-tagline" rows="2" class="w-full px-3 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-sm"></textarea></label>
+      <label class="block space-y-1"><span>Location</span><input id="e-loc" class="w-full px-3 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-sm" /></label>
+      <label class="block space-y-1"><span>Focus Areas</span><input id="e-focus" class="w-full px-3 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-sm" /></label>
+      <label class="block space-y-1"><span>Bio</span><textarea id="e-bio" rows="3" class="w-full px-3 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-sm"></textarea></label>
+      <label class="block space-y-1"><span>Email</span><input id="e-email" type="email" class="w-full px-3 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-sm" /></label>
+      <label class="flex items-center gap-2 text-[var(--muted-foreground)] pt-1">
+        <input id="e-hide" type="checkbox" /> Hide “Sample Template” notice
+      </label>
+      <div class="flex flex-wrap gap-2 pt-2">
+        <button type="submit" class="px-4 py-2 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">Save</button>
+        <button id="e-export" type="button" class="px-4 py-2 rounded border border-[var(--border)] font-medium">Export JSON</button>
+        <button id="e-reset" type="button" class="px-2 py-2 font-mono text-[var(--muted-foreground)] underline">Reset</button>
+      </div>
+    </form>
+  </aside>
+
+  <div id="toast" class="toast-bar fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none px-4 py-2 rounded-full bg-[var(--foreground)] text-[var(--background)] font-mono text-xs z-50"></div>
+
+  <script>
+    (() => {
+      const KEY = 'rafat_portfolio_artifact_v1';
+      const DEF = {
+        name: 'Rafat Mahmud',
+        eyebrow: 'Chemical Engineering · Process Design',
+        tagline: 'Turning transport phenomena, reaction kinetics, and thermodynamics into cleaner, sharper, scalable industrial systems.',
+        location: 'Dhaka, Bangladesh',
+        focus: 'Simulation · Catalysis · Process Optimization',
+        bio: 'Always excited to talk process design, clean energy systems, reaction engineering, and data-driven plant optimization. Reach out directly on LinkedIn or send a quick note below.',
+        email: 'hello@rafatmahmud.example',
+        hideTemplate: false
+      };
+      let profile = (() => { try { return { ...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return { ...DEF }; } })();
+      const toastEl = document.getElementById('toast');
+      function toast(m) {
+        toastEl.textContent = m;
+        toastEl.style.opacity = '1';
+        toastEl.style.transform = 'translate(-50%, 0)';
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { toastEl.style.opacity = '0'; toastEl.style.transform = 'translate(-50%, 16px)'; }, 2200);
+      }
+      function applyProfile() {
+        document.querySelectorAll('[data-bind]').forEach(el => {
+          const k = el.getAttribute('data-bind');
+          if (profile[k] !== undefined) el.textContent = profile[k];
+        });
+        document.getElementById('template-bar').hidden = !!profile.hideTemplate;
+      }
+
+      // Theme-aware canvas palette
+      function pal() {
+        const cs = getComputedStyle(document.documentElement);
+        const g = (v, f) => cs.getPropertyValue(v).trim() || f;
+        return {
+          bg: g('--background', '#f8fafc'),
+          card: g('--card', '#ffffff'),
+          fg: g('--foreground', '#0f172a'),
+          muted: g('--muted-foreground', '#64748b'),
+          border: g('--border', '#cbd5e1'),
+          p: g('--primary', '#0f766e'),
+          c2: g('--chart-2', '#0284c7'),
+          warn: g('--warning', '#d97706'),
+          err: g('--error', '#dc2626'),
+          ok: g('--success', '#16a34a')
+        };
+      }
+      function prep(c) {
+        const r = c.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(120, Math.round(r.width)), h = Math.max(120, Math.round(r.height));
+        if (c.width !== w * dpr || c.height !== h * dpr) { c.width = w * dpr; c.height = h * dpr; }
+        const ctx = c.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      // Opt-in subtle Web Audio
+      let sfx = false, actx = null;
+      function beep(f = 620, d = 0.05) {
+        if (!sfx) return;
+        try {
+          actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+          const o = actx.createOscillator(), g = actx.createGain();
+          o.frequency.value = f; g.gain.value = 0.03;
+          g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + d);
+          o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + d);
+        } catch {}
+      }
+      document.getElementById('sound-btn').addEventListener('click', e => {
+        sfx = !sfx; e.currentTarget.textContent = sfx ? 'SFX: ON' : 'SFX: OFF';
+        if (sfx) beep(720, 0.07);
+      });
+
+      function setHSE(v) {
+        document.getElementById('hse-score').textContent = v + '%';
+        document.getElementById('hse-label').style.color = v < 95 ? 'var(--error)' : 'var(--success)';
+      }
+
+      // ---- 1. Arrhenius Reaction Chamber ----
+      const rxC = document.getElementById('reactor-canvas');
+      const tSl = document.getElementById('temp-slider'), pSl = document.getElementById('press-slider');
+      const rx = { T: 360, P: 1.0, cat: false, run: false, quench: 0, pts: [], rip: [], sites: [] };
+
+      function spawn(n, cx, cy) {
+        const r = rxC.getBoundingClientRect(), w = Math.max(240, r.width), h = Math.max(240, r.height);
+        const pad = ((rx.P - 1) / 2) * (w * 0.24) + 18;
+        for (let i = 0; i < n; i++) {
+          const type = i % 2 === 0 ? 'A' : 'B', ang = Math.random() * 6.283, sp = Math.sqrt(rx.T / 300) * 1.5;
+          rx.pts.push({
+            type, r: type === 'A' ? 6 : 5,
+            x: Math.max(pad + 6, Math.min(w - pad - 6, cx ?? pad + Math.random() * (w - pad * 2))),
+            y: Math.max(38, Math.min(h - 12, cy ?? 42 + Math.random() * (h - 60))),
+            vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp
+          });
+        }
+        if (rx.pts.length > 120) rx.pts.splice(0, rx.pts.length - 120);
+      }
+      function resetRx() {
+        rx.pts = []; rx.rip = []; rx.run = false; rx.quench = 0; rx.T = 360;
+        tSl.value = 360; document.getElementById('temp-val').textContent = '360 K';
+        document.getElementById('reactor-alert').hidden = true;
+        document.getElementById('reactor-status').textContent = 'STEADY STATE';
+        document.getElementById('reactor-status').style.color = 'var(--primary)';
+        spawn(46);
+      }
+      function tickRx() {
+        const { ctx, w, h } = prep(rxC), c = pal();
+        if (!rx.sites.length) rx.sites = [0,1,2,3,4,5].map(i => ({ x: w*(0.32+(i%3)*0.18), y: h*(0.38+Math.floor(i/3)*0.28) }));
+        const pad = ((rx.P - 1) / 2) * (w * 0.24) + 12;
+
+        if (rx.run) {
+          rx.T = Math.min(920, rx.T + 1.8); tSl.value = Math.min(850, Math.round(rx.T));
+          document.getElementById('temp-val').textContent = Math.round(rx.T) + ' K';
+          if (rx.T > 690) {
+            document.getElementById('reactor-alert').hidden = false;
+            document.getElementById('reactor-status').textContent = 'RUNAWAY WARNING';
+            document.getElementById('reactor-status').style.color = 'var(--error)';
+            setHSE(78);
+          }
+        } else if (rx.quench > 0) {
+          rx.quench--; if (!rx.quench) document.getElementById('reactor-status').textContent = 'STEADY STATE';
+        }
+
+        ctx.fillStyle = c.bg; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = c.card; ctx.fillRect(0, 0, pad, h); ctx.fillRect(w - pad, 0, pad, h);
+        ctx.strokeStyle = rx.run ? c.err : c.border; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(pad, 0); ctx.lineTo(pad, h); ctx.moveTo(w - pad, 0); ctx.lineTo(w - pad, h); ctx.stroke();
+
+        if (rx.quench > 0) { ctx.fillStyle = `rgba(2,132,199,${(rx.quench/60)*0.18})`; ctx.fillRect(pad, 0, w - pad*2, h); }
+        if (rx.cat) {
+          ctx.strokeStyle = c.c2; ctx.lineWidth = 1.4;
+          rx.sites.forEach(s => { ctx.beginPath(); ctx.arc(s.x, s.y, 17, 0, 6.283); ctx.stroke(); ctx.setLineDash([3,3]); ctx.beginPath(); ctx.arc(s.x, s.y, 30, 0, 6.283); ctx.stroke(); ctx.setLineDash([]); });
+        }
+
+        const spT = Math.sqrt(rx.T / 300) * 1.85;
+        for (const p of rx.pts) {
+          const sp = Math.hypot(p.vx, p.vy) || 1, ns = sp + (spT - sp) * 0.08;
+          p.vx = p.vx / sp * ns; p.vy = p.vy / sp * ns; p.x += p.vx; p.y += p.vy;
+          if (p.x - p.r < pad) { p.x = pad + p.r; p.vx = Math.abs(p.vx); }
+          if (p.x + p.r > w - pad) { p.x = w - pad - p.r; p.vx = -Math.abs(p.vx); }
+          if (p.y - p.r < 30) { p.y = 30 + p.r; p.vy = Math.abs(p.vy); }
+          if (p.y + p.r > h - 8) { p.y = h - 8 - p.r; p.vy = -Math.abs(p.vy); }
+        }
+        let aN = 0, cN = 0;
+        for (let i = 0; i < rx.pts.length; i++) {
+          for (let j = i + 1; j < rx.pts.length; j++) {
+            const p1 = rx.pts[i], p2 = rx.pts[j], dx = p2.x - p1.x, dy = p2.y - p1.y, d = Math.hypot(dx, dy);
+            if (d > 0 && d < p1.r + p2.r) {
+              const near = rx.cat && rx.sites.some(s => Math.hypot(s.x - p1.x, s.y - p1.y) < 38);
+              const prob = Math.exp(-(near ? 11500 : 23500) / (8.314 * rx.T * 2.2));
+              if (((p1.type === 'A' && p2.type === 'B') || (p1.type === 'B' && p2.type === 'A')) && Math.random() < prob * 2.8) {
+                p1.type = 'C'; p1.r = 8; p1.x = (p1.x+p2.x)/2; p1.y = (p1.y+p2.y)/2;
+                rx.pts.splice(j, 1); j--;
+                rx.rip.push({ x: p1.x, y: p1.y, r: 5, a: 0.7, col: near ? c.c2 : c.warn });
+                beep(near ? 880 : 660, 0.03);
+                continue;
+              }
+              const nx = dx/d, ny = dy/d, ov = (p1.r+p2.r-d)/2;
+              p1.x -= nx*ov; p1.y -= ny*ov; p2.x += nx*ov; p2.y += ny*ov;
+              const imp = (p1.vx-p2.vx)*nx + (p1.vy-p2.vy)*ny;
+              if (imp > 0) { p1.vx -= imp*nx; p1.vy -= imp*ny; p2.vx += imp*nx; p2.vy += imp*ny; }
+            }
+          }
+        }
+        for (let i = rx.rip.length - 1; i >= 0; i--) {
+          const rp = rx.rip[i]; rp.r += 1.5; rp.a -= 0.035;
+          if (rp.a <= 0) { rx.rip.splice(i, 1); continue; }
+          ctx.save(); ctx.globalAlpha = rp.a; ctx.strokeStyle = rp.col; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, 6.283); ctx.stroke(); ctx.restore();
+        }
+        for (const p of rx.pts) {
+          if (p.type === 'A') aN++; if (p.type === 'C') cN++;
+          ctx.beginPath();
+          if (p.type === 'C') {
+            for (let k = 0; k < 6; k++) { const a = 1.047*k-0.52; k ? ctx.lineTo(p.x+Math.cos(a)*p.r, p.y+Math.sin(a)*p.r) : ctx.moveTo(p.x+Math.cos(a)*p.r, p.y+Math.sin(a)*p.r); }
+            ctx.closePath(); ctx.fillStyle = c.warn; ctx.fill();
+          } else {
+            ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fillStyle = p.type === 'A' ? c.p : c.fg; ctx.fill();
+          }
+        }
+        const conv = (cN / Math.max(1, cN + aN)) * 100;
+        const rate = 18 * Math.exp(-(rx.cat ? 11500 : 23500) / (8.314 * rx.T * 2.2));
+        document.getElementById('m-conv').textContent = conv.toFixed(1) + '%';
+        document.getElementById('m-temp').textContent = Math.round(rx.T) + ' K';
+        document.getElementById('m-rate').textContent = rate.toFixed(2) + ' s⁻¹';
+        document.getElementById('m-yield').textContent = cN + ' mol';
+        requestAnimationFrame(tickRx);
+      }
+      rxC.addEventListener('click', e => { const r = rxC.getBoundingClientRect(); spawn(8, e.clientX-r.left, e.clientY-r.top); beep(520, 0.04); });
+      tSl.addEventListener('input', () => { rx.run = false; rx.T = +tSl.value; document.getElementById('temp-val').textContent = rx.T + ' K'; if (rx.T < 680) { document.getElementById('reactor-alert').hidden = true; document.getElementById('reactor-status').textContent = 'STEADY STATE'; document.getElementById('reactor-status').style.color = 'var(--primary)'; } });
+      pSl.addEventListener('input', () => { rx.P = +pSl.value; document.getElementById('press-val').textContent = rx.P.toFixed(1) + ' bar'; });
+      document.getElementById('cat-btn').addEventListener('click', e => { rx.cat = !rx.cat; e.currentTarget.setAttribute('aria-pressed', rx.cat); document.getElementById('cat-state').textContent = rx.cat ? 'ON' : 'OFF'; beep(rx.cat ? 780 : 380, 0.06); });
+      document.getElementById('runaway-btn').addEventListener('click', () => { if (rx.pts.length < 24) spawn(24); rx.run = true; rx.cat = true; document.getElementById('cat-state').textContent = 'ON'; beep(280, 0.14); });
+      document.getElementById('quench-btn').addEventListener('click', () => { rx.run = false; rx.quench = 60; rx.T = 300; tSl.value = 300; document.getElementById('temp-val').textContent = '300 K'; document.getElementById('reactor-alert').hidden = true; document.getElementById('reactor-status').textContent = 'N₂ PURGE'; document.getElementById('reactor-status').style.color = 'var(--primary)'; setHSE(100); toast('Quenched with N₂ — HSE restored to 100%!'); beep(440, 0.14); });
+      document.getElementById('inject-btn').addEventListener('click', () => { spawn(12); beep(560, 0.04); });
+      document.getElementById('reset-rx-btn').addEventListener('click', resetRx);
+
+      // ---- 2. Periodic Table of Skills ----
+      const SKILLS = [
+        { n:'01', s:'As', name:'Aspen Plus', d:'simulation', dl:'Simulation', m:'94.0 u', ph:'Daily', u:'Flowsheet', desc:'Steady-state & dynamic flowsheet modeling, property packages, and plant-wide sensitivity runs.' },
+        { n:'02', s:'Hy', name:'Aspen HYSYS', d:'simulation', dl:'Simulation', m:'89.5 u', ph:'Industrial', u:'Oil & Gas', desc:'Refining, gas sweetening, and dynamic relief valve sizing.' },
+        { n:'03', s:'Rx', name:'Reactor Design', d:'simulation', dl:'Reaction Eng.', m:'95.2 u', ph:'Core', u:'CSTR/PFR', desc:'Sizing packed-bed & CSTR trains from reaction kinetics and stability limits.' },
+        { n:'04', s:'Th', name:'Thermodynamics', d:'transport', dl:'Core Theory', m:'96.1 u', ph:'Foundational', u:'VLE / EOS', desc:'Phase equilibria, NRTL/UNIQUAC activity models, and exergy audits.' },
+        { n:'05', s:'Fd', name:'Fluid Dynamics', d:'transport', dl:'Transport', m:'91.4 u', ph:'Active', u:'Hydraulics', desc:'Two-phase ΔP, NPSH pump checks, and packed-bed Ergun curves.' },
+        { n:'06', s:'Hx', name:'Heat Transfer', d:'transport', dl:'Transport', m:'92.8 u', ph:'Pinch', u:'HEX', desc:'TEMA shell-and-tube sizing and pinch heat recovery networks.' },
+        { n:'07', s:'Mt', name:'Mass Transfer', d:'transport', dl:'Transport', m:'90.3 u', ph:'Active', u:'Absorption', desc:'Stagewise & differential contacting for distillation, membranes, and scrubbing.' },
+        { n:'08', s:'Ds', name:'Distillation', d:'simulation', dl:'Separations', m:'93.6 u', ph:'Specialist', u:'Columns', desc:'McCabe–Thiele shortcuts, rigorous hydraulics, and azeotropic design.' },
+        { n:'09', s:'Py', name:'Python / SciPy', d:'compute', dl:'Compute', m:'92.0 u', ph:'Daily', u:'ODE/Optim.', desc:'Custom reactor ODE solvers, parameter regression, and techno-economics.' },
+        { n:'10', s:'Cf', name:'CFD / COMSOL', d:'compute', dl:'Compute', m:'86.7 u', ph:'Research', u:'3D Mesh', desc:'Navier-Stokes, species transport, and conjugate heat transfer simulation.' },
+        { n:'11', s:'Pc', name:'Process Control', d:'compute', dl:'Automation', m:'88.9 u', ph:'Tuned', u:'PID / MPC', desc:'Cascade loops, disturbance rejection, and multivariable control.' },
+        { n:'12', s:'ML', name:'Process ML', d:'compute', dl:'Data Sci.', m:'85.4 u', ph:'Growth', u:'Surrogates', desc:'Physics-informed soft sensors and anomaly detection for chemical plants.' },
+        { n:'13', s:'Hz', name:'HAZOP & Safety', d:'sustainability', dl:'Safety', m:'91.0 u', ph:'Zero Harm', u:'LOPA/PSV', desc:'Layer-of-protection analysis and runaway venting design.' },
+        { n:'14', s:'Gr', name:'Green H₂/CCUS', d:'sustainability', dl:'Clean Energy', m:'89.8 u', ph:'Focus', u:'Net-Zero', desc:'Electrolyzer balance-of-plant and carbon capture optimization.' },
+        { n:'15', s:'Bi', name:'Bioprocess', d:'sustainability', dl:'Bio', m:'84.2 u', ph:'Applied', u:'Ferment.', desc:'Bioreactor oxygen transfer (kLa) and downstream purification.' },
+        { n:'16', s:'An', name:'Lab Analytics', d:'sustainability', dl:'Lab', m:'88.1 u', ph:'Bench', u:'GC / FTIR', desc:'Chromatography, spectroscopy, TGA/DSC, and DoE validation.' }
+      ];
+      const COMBOS = {
+        'As+Gr': ['Net-Zero Plant Digital Twin', 'Models green hydrogen & carbon capture loops end-to-end.'],
+        'As+Py': ['Automated Flowsheet Optimizer', 'Sweeps thousands of Aspen cases to find global cost minima.'],
+        'Py+Rx': ['Automated Kinetics Solver', 'Fits Arrhenius rate laws directly to lab concentration curves.'],
+        'Ds+Hx': ['Pinch-Integrated Distillation', 'Pairs overhead vapor heat with reboiler duty to slash steam.'],
+        'ML+Pc': ['Neural MPC Autopilot', 'Predicts feed swings early to keep reactors locked on setpoint.'],
+        'Cf+Fd': ['Multiphase Reactor CFD', 'Eliminates hot spots & maldistribution inside custom beds.'],
+        'Hz+Rx': ['Runaway Relief Verifier', 'Combines exothermic kinetics with safe emergency venting.'],
+        'Bi+Mt': ['Bio-Separation Pipeline', 'Scales fragile bio-products smoothly from flask to column.']
+      };
+      let activeS = SKILLS[0], sFilter = 'all', flask = [];
+      function drawSkills() {
+        const g = document.getElementById('periodic-grid'); g.innerHTML = '';
+        SKILLS.forEach(s => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          const dim = sFilter !== 'all' && s.d !== sFilter;
+          b.className = `el-tile p-3 rounded-lg border border-[var(--border)] bg-[var(--card)] text-left flex flex-col justify-between min-h-[92px] ${activeS.s===s.s?'selected':''} ${dim?'opacity-25':''}`;
+          const col = s.d==='simulation'?'var(--primary)':s.d==='transport'?'var(--chart-2)':s.d==='sustainability'?'var(--warning)':'var(--foreground)';
+          b.innerHTML = `<div class="flex justify-between font-mono text-xs text-[var(--muted-foreground)]"><span>${s.n}</span>${flask.includes(s.s)?'<span class="text-[var(--primary)] font-semibold">MIX</span>':''}</div><div class="text-2xl font-bold tracking-tight leading-none my-1" style="color:${col}">${s.s}</div><div class="text-xs text-[var(--muted-foreground)] truncate">${s.name}</div>`;
+          b.onclick = () => { activeS = s; updInsp(); drawSkills(); beep(480 + (+s.n)*20, 0.04); };
+          g.appendChild(b);
+        });
+      }
+      function updInsp() {
+        document.getElementById('i-num').textContent = activeS.n;
+        document.getElementById('i-sym').textContent = activeS.s;
+        document.getElementById('i-domain').textContent = activeS.dl;
+        document.getElementById('i-name').textContent = activeS.name;
+        document.getElementById('i-desc').textContent = activeS.desc;
+        document.getElementById('i-mass').textContent = activeS.m;
+        document.getElementById('i-phase').textContent = activeS.ph;
+        document.getElementById('i-unit').textContent = activeS.u;
+      }
+      function drawFlask() {
+        const sl = document.getElementById('flask-slots'), res = document.getElementById('flask-result');
+        if (!flask.length) { sl.textContent = 'Select two elements…'; res.hidden = true; return; }
+        sl.innerHTML = flask.map(x => `<span class="px-2 py-1 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-semibold">${x}</span>`).join('<span>+</span>');
+        if (flask.length === 2) {
+          const k = [...flask].sort().join('+');
+          const c = COMBOS[k] || [`${SKILLS.find(x=>x.s===flask[0]).name} × ${SKILLS.find(x=>x.s===flask[1]).name}`, 'Pairs first-principles engineering with fast computational execution.'];
+          res.innerHTML = `<strong class="text-[var(--foreground)] block">⚗ ${c[0]}</strong><span class="text-[var(--muted-foreground)]">${c[1]}</span>`;
+          res.hidden = false; beep(760, 0.1);
+        } else res.hidden = true;
+      }
+      document.getElementById('mix-btn').onclick = () => { if (flask.includes(activeS.s)) return toast('Already in flask'); if (flask.length>=2) flask=[]; flask.push(activeS.s); drawFlask(); drawSkills(); };
+      document.getElementById('clear-flask-btn').onclick = () => { flask=[]; drawFlask(); drawSkills(); };
+      document.querySelectorAll('.filter-btn').forEach(b => b.onclick = () => {
+        sFilter = b.dataset.domain;
+        document.querySelectorAll('.filter-btn').forEach(x => { x.className = x===b ? 'filter-btn px-3 py-1.5 rounded-full border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] text-xs font-medium' : 'filter-btn px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] text-xs font-medium'; });
+        drawSkills();
+      });
+
+      // ---- 3. PFD Map ----
+      const STAGES = {
+        feed: ['FEED-100 · Sample Template','Academic Foundations','Editable placeholder','Grounding in transport phenomena, reaction kinetics, thermodynamics, separations, and plant design.',['B.Sc. Chemical Engineering (sample)','Core labs: fluid, heat & mass transfer','Aspen Plus capstone design']],
+        reactor: ['R-101 · Sample Template','Flagship Process Projects','Editable placeholder','Converted lab chemistry into scalable industrial concepts focused on selectivity, energy, and safety.',['Multi-stage reactor train sizing','Automated Python mass/energy balance','Pinch heat integration study']],
+        column: ['T-201 · Sample Template','Industrial Experience','Editable placeholder','Bridged simulation models and real plant steel — troubleshooting bottlenecks and tightening specs.',['Process Engineer / Intern (sample)','Tracked column flooding & fouling','HAZOP walk-downs & SOPs']],
+        exchanger: ['E-301 · Sample Template','Research & Optimization','Editable placeholder','Investigated cleaner pathways across catalysis, heat recovery, carbon capture, and bioprocessing.',['Structured DoE experimentation','GC / FTIR / TGA trace analysis','Technical reports & presentations']],
+        product: ['P-401 · Next Chapter','Recognition & Next Steps','Open to connect','Looking for high-ownership chemical engineering roles where first principles meet sustainability and software.',['Process, R&D & Energy roles','Add honors via Edit Profile','LinkedIn: rafat-mahmud-938883215']]
+      };
+      function showStage(k) {
+        const s = STAGES[k];
+        document.querySelectorAll('.pfd-node').forEach(n => n.classList.toggle('active', n.dataset.stage===k));
+        document.getElementById('s-tag').textContent = s[0];
+        document.getElementById('s-title').textContent = s[1];
+        document.getElementById('s-period').textContent = s[2];
+        document.getElementById('s-body').textContent = s[3];
+        document.getElementById('s-list').innerHTML = s[4].map(i=>`<li>${i}</li>`).join('');
+      }
+      document.querySelectorAll('.pfd-node').forEach(n => { n.onclick = () => { showStage(n.dataset.stage); beep(580,0.04); }; });
+
+      // ---- 4. Mini-Labs ----
+      let activeLab = 'distill';
+      document.querySelectorAll('.lab-tab').forEach(t => t.onclick = () => {
+        activeLab = t.dataset.lab;
+        document.querySelectorAll('.lab-tab').forEach(x => { x.className = x===t ? 'lab-tab px-3.5 py-2 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-semibold whitespace-nowrap' : 'lab-tab px-3.5 py-2 rounded-md border border-transparent text-[var(--muted-foreground)] text-xs font-medium whitespace-nowrap'; });
+        document.querySelectorAll('.lab-panel').forEach(p => p.hidden = p.id !== 'lab-'+activeLab);
+        drawAllLabs();
+      });
+
+      const rSl = document.getElementById('r-slider'), qSl = document.getElementById('q-slider'), aSl = document.getElementById('a-slider');
+      const bubbles = Array.from({length:20}, () => ({ x: 0.25+Math.random()*0.5, y: Math.random(), s: 0.005+Math.random()*0.006, r: 1.8+Math.random()*2.2 }));
+      let colTrays = 10, colPinch = false;
+      const yEq = (x,a) => (a*x)/(1+(a-1)*x), xEq = (y,a) => y/(a-y*(a-1));
+
+      function drawMcCabe() {
+        const { ctx, w, h } = prep(document.getElementById('mccabe-canvas')), c = pal();
+        const zF=0.45, xD=0.96, xB=0.04, R=+rSl.value, q=+qSl.value, a=+aSl.value;
+        let xI=zF;
+        if (Math.abs(q-1)>1e-3) {
+          const sl=q/(q-1), ic=-zF/(q-1); let lo=0.001, hi=0.999;
+          for (let i=0;i<36;i++) { const m=(lo+hi)/2, df=yEq(m,a)-(sl*m+ic); if (q>1) { if (m<zF) lo=m; else if (df>0) lo=m; else hi=m; } else { if (m>zF) hi=m; else if (df<0) lo=m; else hi=m; } }
+          xI=(lo+hi)/2;
+        }
+        const yI=yEq(xI,a), rMin=Math.max(0.05,(xD-yI)/Math.max(0.001,yI-xI));
+        const rSlp=R/(R+1), rInt=xD/(R+1);
+        let xP=zF, yP=rSlp*xP+rInt;
+        if (Math.abs(q-1)>1e-3) { const qs=q/(q-1), qi=-zF/(q-1); xP=(qi-rInt)/(rSlp-qs); yP=rSlp*xP+rInt; }
+        const st=[]; let x=xD, y=xD, pinch=R<=rMin+0.02, tr=0;
+        if (!pinch) {
+          for (let i=0;i<40;i++) {
+            const xn=Math.max(0,Math.min(1,xEq(y,a))); st.push([x,y,xn,y]); tr++;
+            if (xn<=xB) break;
+            const yn = xn>=xP ? rSlp*xn+rInt : xB+((yP-xB)/Math.max(0.001,xP-xB))*(xn-xB);
+            if (yn>=y-0.001) { pinch=true; break; }
+            st.push([xn,y,xn,yn]); x=xn; y=yn; if (i===39) pinch=true;
+          }
+        }
+        colTrays = pinch ? 35 : tr; colPinch = pinch;
+        const pL=42,pR=16,pT=18,pB=34,pw=w-pL-pR,ph=h-pT-pB, tx=v=>pL+v*pw, ty=v=>pT+(1-v)*ph;
+        ctx.fillStyle=c.bg; ctx.fillRect(0,0,w,h);
+        ctx.strokeStyle=c.border; ctx.strokeRect(pL,pT,pw,ph);
+        ctx.strokeStyle=c.muted; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(tx(0),ty(0)); ctx.lineTo(tx(1),ty(1)); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle=c.p; ctx.lineWidth=2.3; ctx.beginPath(); for(let i=0;i<=80;i++){const u=i/80; i?ctx.lineTo(tx(u),ty(yEq(u,a))):ctx.moveTo(tx(u),ty(yEq(u,a)));} ctx.stroke();
+        ctx.strokeStyle=c.c2; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(tx(zF),ty(zF)); ctx.lineTo(tx(xP),ty(Math.max(0,Math.min(1,yP)))); ctx.stroke();
+        ctx.strokeStyle=c.fg; ctx.lineWidth=1.7; ctx.beginPath(); ctx.moveTo(tx(xD),ty(xD)); ctx.lineTo(tx(xP),ty(yP)); ctx.lineTo(tx(xB),ty(xB)); ctx.stroke();
+        ctx.strokeStyle=pinch?c.err:c.warn; ctx.lineWidth=1.4; ctx.beginPath(); st.forEach(s=>{ctx.moveTo(tx(s[0]),ty(s[1]));ctx.lineTo(tx(s[2]),ty(s[3]));}); ctx.stroke();
+        ctx.fillStyle=c.muted; ctx.font='12px ui-monospace, monospace'; ctx.textAlign='center'; ctx.fillText('Liquid x', pL+pw/2, h-10);
+        ctx.textAlign='right'; ctx.fillText('1.0', pL-6, pT+10); ctx.fillText('0', pL-6, pT+ph);
+
+        document.getElementById('r-val').textContent = R.toFixed(2);
+        document.getElementById('q-val').textContent = q.toFixed(2);
+        document.getElementById('a-val').textContent = a.toFixed(2);
+        document.getElementById('mt-n').textContent = pinch ? '∞' : tr;
+        document.getElementById('mt-rmin').textContent = rMin.toFixed(2);
+        const rr = R / rMin; document.getElementById('mt-rr').textContent = rr.toFixed(2)+'×';
+        const cost = pinch ? '∞' : Math.round(tr*8 + R*22); document.getElementById('mt-cost').textContent = cost;
+        const gt=document.getElementById('mt-goal-tag'), gm=document.getElementById('mt-goal-msg');
+        if (!pinch && tr<=14 && rr<=2.2) { gt.textContent='OPTIMAL'; gt.style.color='var(--success)'; gm.textContent=`Solved! ${tr} trays at ${rr.toFixed(2)}×Rmin (Cost ${cost}).`; }
+        else if (pinch) { gt.textContent='PINCH'; gt.style.color='var(--error)'; gm.textContent=`Raise R above Rmin (${rMin.toFixed(2)})!`; }
+        else { gt.textContent='GOAL'; gt.style.color='var(--warning)'; gm.innerHTML='Hit x<sub>D</sub>=96% with N ≤ 14 &amp; R ≤ 2.2×R<sub>min</sub>'; }
+      }
+      function animCol() {
+        if (activeLab === 'distill') {
+          const { ctx, w, h } = prep(document.getElementById('col-canvas')), c = pal();
+          ctx.fillStyle=c.bg; ctx.fillRect(0,0,w,h);
+          const cw=Math.min(68,w*0.58), x0=(w-cw)/2, top=32, ch=h-64;
+          ctx.fillStyle = colPinch ? 'rgba(220,38,38,0.1)' : 'rgba(15,118,110,0.1)';
+          ctx.beginPath(); ctx.roundRect(x0,top,cw,ch,cw/2); ctx.fill();
+          const nt=Math.min(16,Math.max(4,colTrays)); ctx.strokeStyle=c.muted; ctx.lineWidth=1;
+          for(let i=1;i<nt;i++){const y=top+18+((ch-36)*i)/nt; ctx.beginPath(); ctx.moveTo(x0+(i%2?4:12),y); ctx.lineTo(x0+cw-(i%2?12:4),y); ctx.stroke();}
+          ctx.fillStyle=colPinch?c.err:c.p;
+          bubbles.forEach(b=>{ b.y-=b.s*(+rSl.value*0.35+0.6); if(b.y<0.05)b.y=0.95; ctx.globalAlpha=0.5; ctx.beginPath(); ctx.arc(x0+b.x*cw, top+b.y*ch, b.r, 0, 6.283); ctx.fill(); });
+          ctx.globalAlpha=1; ctx.strokeStyle=c.fg; ctx.lineWidth=1.8; ctx.beginPath(); ctx.roundRect(x0,top,cw,ch,cw/2); ctx.stroke();
+          ctx.fillStyle=c.muted; ctx.font='12px ui-monospace, monospace'; ctx.textAlign='center'; ctx.fillText('xD 96%', w/2, 20); ctx.fillText('xB 4%', w/2, h-12);
+        }
+        requestAnimationFrame(animCol);
+      }
+      [rSl,qSl,aSl].forEach(x=>x.addEventListener('input',drawMcCabe));
+
+      // PID
+      const kpSl=document.getElementById('kp-slider'), kiSl=document.getElementById('ki-slider'), kdSl=document.getElementById('kd-slider');
+      let pidDist=false;
+      function drawPID() {
+        const { ctx, w, h } = prep(document.getElementById('pid-canvas')), c = pal();
+        const Kp=+kpSl.value, Ki=+kiSl.value, Kd=+kdSl.value, dt=0.1, N=260, sp=100;
+        let T=25, dT=0, I=0, pe=sp-T, pk=T, si=0; const pts=[];
+        for(let i=0;i<N;i++){
+          const t=i*dt, err=sp-T; I=Math.max(-180,Math.min(180,I+err*dt)); const der=(err-pe)/dt; pe=err;
+          const u=Math.max(0,Math.min(160,Kp*err+Ki*I+Kd*der)), dist=pidDist&&t>=12&&t<=14?-18:0;
+          dT+=(u+dist-1.15*(T-25)-2.3*dT)*0.22*dt; T+=dT*dt; if(T>pk)pk=T; if(Math.abs(T-sp)>2)si=i; pts.push([t,T]);
+        }
+        const pL=42,pR=16,pT=18,pB=32,pw=w-pL-pR,ph=h-pT-pB, tx=t=>pL+(t/(N*dt))*pw, ty=v=>pT+(1-Math.max(0,Math.min(140,v))/140)*ph;
+        ctx.fillStyle=c.bg; ctx.fillRect(0,0,w,h); ctx.strokeStyle=c.border; ctx.strokeRect(pL,pT,pw,ph);
+        ctx.fillStyle='rgba(15,118,110,0.09)'; ctx.fillRect(pL,ty(sp+2),pw,ty(sp-2)-ty(sp+2));
+        ctx.strokeStyle=c.muted; ctx.setLineDash([5,5]); ctx.beginPath(); ctx.moveTo(pL,ty(sp)); ctx.lineTo(pL+pw,ty(sp)); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle=c.p; ctx.lineWidth=2.3; ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(tx(p[0]),ty(p[1])):ctx.moveTo(tx(p[0]),ty(p[1]))); ctx.stroke();
+        ctx.fillStyle=c.muted; ctx.font='12px ui-monospace, monospace'; ctx.textAlign='right'; [0,50,100,140].forEach(v=>ctx.fillText(v+'°',pL-6,ty(v)+4));
+        ctx.textAlign='center'; ctx.fillText('Time (s)', pL+pw/2, h-10);
+        const ov=Math.max(0,((pk-sp)/(sp-25))*100), er=Math.abs(pts[N-1][1]-sp), st=(si*dt).toFixed(1);
+        document.getElementById('kp-val').textContent=Kp.toFixed(1); document.getElementById('ki-val').textContent=Ki.toFixed(2); document.getElementById('kd-val').textContent=Kd.toFixed(1);
+        document.getElementById('pid-ov').textContent=ov.toFixed(1)+'%'; document.getElementById('pid-err').textContent=er.toFixed(2)+'°C';
+        document.getElementById('pid-set').textContent=st+'s'; document.getElementById('pid-pk').textContent=pk.toFixed(1)+'°C';
+        const gt=document.getElementById('pid-goal-tag'), gm=document.getElementById('pid-goal-msg');
+        if(ov<5&&er<1){ gt.textContent='TUNED'; gt.style.color='var(--success)'; gm.textContent=`Crisp loop! ${ov.toFixed(1)}% overshoot.`; }
+        else { gt.textContent='GOAL'; gt.style.color='var(--warning)'; gm.textContent='Overshoot < 5% & error < 1°C'; }
+      }
+      [kpSl,kiSl,kdSl].forEach(x=>x.addEventListener('input',drawPID));
+      document.getElementById('pid-dist-btn').onclick=e=>{ pidDist=!pidDist; e.currentTarget.textContent=pidDist?'Cold Pulse: ON':'Cold Pulse: OFF'; drawPID(); };
+      document.getElementById('pid-auto-btn').onclick=()=>{ kpSl.value=5.0; kiSl.value=0.60; kdSl.value=4.6; drawPID(); toast('Optimal PID gains applied — 2.3% overshoot!'); };
+
+      // Van der Waals
+      const vSl=document.getElementById('vdw-slider');
+      function drawVDW() {
+        const { ctx, w, h } = prep(document.getElementById('vdw-canvas')), c = pal();
+        const T=+vSl.value, R=0.0831446, a=3.64, b=0.04267, Tc=304.2;
+        const pL=46,pR=16,pT=18,pB=32,pw=w-pL-pR,ph=h-pT-pB, V0=0.06,V1=0.48,Pm=150;
+        const tx=v=>pL+((v-V0)/(V1-V0))*pw, ty=p=>pT+(1-Math.max(0,Math.min(Pm,p))/Pm)*ph;
+        ctx.fillStyle=c.bg; ctx.fillRect(0,0,w,h); ctx.strokeStyle=c.border; ctx.strokeRect(pL,pT,pw,ph);
+        ctx.strokeStyle=c.muted; ctx.setLineDash([4,3]); ctx.beginPath(); for(let i=0;i<=100;i++){const V=V0+(V1-V0)*(i/100); i?ctx.lineTo(tx(V),ty(R*T/V)):ctx.moveTo(tx(V),ty(R*T/V));} ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle=T>Tc?c.warn:c.c2; ctx.lineWidth=2.5; ctx.beginPath(); let st=false;
+        for(let i=0;i<=180;i++){const V=V0+(V1-V0)*(i/180), P=R*T/(V-b)-a/(V*V); if(P>0&&P<=Pm+20){st?ctx.lineTo(tx(V),ty(P)):ctx.moveTo(tx(V),ty(P)); st=true;}} ctx.stroke();
+        const cpx=tx(0.128), cpy=ty(73.8);
+        ctx.strokeStyle=c.muted; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(cpx,cpy); ctx.lineTo(cpx+48,cpy-42); ctx.stroke();
+        ctx.fillStyle=c.fg; ctx.beginPath(); ctx.arc(cpx,cpy,4.5,0,6.283); ctx.fill();
+        ctx.font='12px ui-monospace, monospace'; ctx.textAlign='left'; ctx.fillText('Tc = 304.2 K (73.8 bar)', cpx+52, cpy-38);
+        ctx.fillStyle=c.muted; ctx.textAlign='center'; ctx.fillText('Molar Volume (L/mol)', pL+pw/2, h-10);
+        ctx.textAlign='right'; [0,50,100,150].forEach(p=>ctx.fillText(p,pL-6,ty(p)+4));
+        document.getElementById('vdw-val').textContent=T+' K'; document.getElementById('vdw-t').textContent=T+' K'; document.getElementById('vdw-tr').textContent=(T/Tc).toFixed(2);
+        document.getElementById('vdw-phase').textContent = T>Tc+0.5 ? 'Supercritical Fluid (T > Tc)' : Math.abs(T-Tc)<=0.6 ? 'At the Critical Point!' : 'Subcritical (Vapor–Liquid Loop)';
+      }
+      vSl.addEventListener('input',drawVDW);
+      document.getElementById('vdw-snap-btn').onclick=()=>{ vSl.value=304; drawVDW(); };
+
+      function drawAllLabs() { if(activeLab==='distill')drawMcCabe(); if(activeLab==='pid')drawPID(); if(activeLab==='vdw')drawVDW(); }
+      window.addEventListener('themechange', drawAllLabs);
+      window.addEventListener('resize', () => { rx.sites=[]; drawAllLabs(); });
+
+      // ---- 5. Projects ----
+      const PROJS = [
+        { id:'NB-01', title:'Green Ammonia Loop & Pinch Retrofit', cat:'Sustainability', sum:'Haber–Bosch loop fed by electrolytic H₂ with heat-integrated quenching.', m:[['Steam Saved','-31% (sample)'],['Conversion','96.4% (sample)']] },
+        { id:'NB-02', title:'Extractive Distillation for Bioethanol', cat:'Simulation', sum:'Two-column azeotropic separation balancing duty vs. entrainer make-up.', m:[['Purity','99.7 wt% (sample)'],['Reflux','1.45× Rmin']] },
+        { id:'NB-03', title:'PID & Soft-Sensor Control for CSTR', cat:'Control & AI', sum:'Coupled ODE thermal twin rejecting feed swings to avoid runaway.', m:[['Overshoot','< 2.8% (sample)'],['Model R²','0.98 (sample)']] }
+      ];
+      let pCat = 'all';
+      function drawProjs() {
+        const list = document.getElementById('proj-list'); list.innerHTML = '';
+        PROJS.filter(p => pCat==='all'||p.cat===pCat).forEach((p, idx) => {
+          const el = document.createElement('div'); el.className='border-b border-[var(--border)]';
+          el.innerHTML = `<button type="button" class="w-full py-4 px-2 flex items-center justify-between gap-4 text-left hover:bg-[var(--content)] transition-colors"><div class="flex items-center gap-4 min-w-0"><span class="font-mono text-xs text-[var(--muted-foreground)] hidden sm:inline">${p.id}</span><span class="font-semibold truncate">${p.title}</span></div><div class="flex items-center gap-3 shrink-0"><span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] hidden sm:inline">${p.cat}</span><span class="text-lg text-[var(--muted-foreground)] chev">${idx===0?'−':'+'}</span></div></button><div class="det px-2 pb-5 pt-1 grid grid-cols-1 sm:grid-cols-12 gap-4" ${idx===0?'':'hidden'}><div class="sm:col-span-7 text-sm text-[var(--muted-foreground)] space-y-1"><p>${p.sum}</p>${profile.hideTemplate?'':'<p class="font-mono text-xs text-[var(--warning)]">Sample placeholder — replace via your real projects</p>'}</div><dl class="sm:col-span-5 grid grid-cols-2 gap-3 p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs">${p.m.map(x=>`<div><dt class="text-[var(--muted-foreground)]">${x[0]}</dt><dd class="font-mono font-semibold mt-0.5">${x[1]}</dd></div>`).join('')}</dl></div>`;
+          const btn=el.querySelector('button'), det=el.querySelector('.det'), ch=el.querySelector('.chev');
+          btn.onclick=()=>{ const open=det.hidden; det.hidden=!open; ch.textContent=open?'−':'+'; };
+          list.appendChild(el);
+        });
+      }
+      document.querySelectorAll('.pfilter').forEach(b=>b.onclick=()=>{
+        pCat=b.dataset.cat;
+        document.querySelectorAll('.pfilter').forEach(x=>x.className=x===b?'pfilter px-3 py-1 rounded-full border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] text-xs font-medium':'pfilter px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] text-xs font-medium');
+        drawProjs();
+      });
+
+      // ---- 6. Contact & Live Profile Editor ----
+      const ci = ['c-name','c-email','c-msg'].map(id=>document.getElementById(id));
+      ci.forEach(el=>el.addEventListener('input',()=>{
+        let sc=0; if(ci[0].value.trim().length>1)sc+=33; if(ci[1].value.includes('@'))sc+=33; if(ci[2].value.trim().length>8)sc+=34;
+        document.getElementById('tit-bar').style.width=sc+'%';
+        document.getElementById('tit-pct').textContent=sc===100?'100% EQUIV.':sc+'%';
+      }));
+      document.getElementById('contact-form').onsubmit=e=>{
+        e.preventDefault(); document.getElementById('c-status').textContent='Validated! Connect Formspree or LinkedIn to receive live emails.';
+        toast('Equivalence point reached!');
+      };
+      document.getElementById('copy-email-btn').onclick=()=>{ navigator.clipboard?.writeText(profile.email).catch(()=>{}); toast('Copied '+profile.email); };
+
+      const dr=document.getElementById('ed-drawer'), bd=document.getElementById('ed-backdrop');
+      function openEd(){
+        document.getElementById('e-name').value=profile.name;
+        document.getElementById('e-eyebrow').value=profile.eyebrow;
+        document.getElementById('e-tagline').value=profile.tagline;
+        document.getElementById('e-loc').value=profile.location;
+        document.getElementById('e-focus').value=profile.focus;
+        document.getElementById('e-bio').value=profile.bio;
+        document.getElementById('e-email').value=profile.email;
+        document.getElementById('e-hide').checked=!!profile.hideTemplate;
+        dr.hidden=false; bd.hidden=false;
+      }
+      function closeEd(){ dr.hidden=true; bd.hidden=true; }
+      document.getElementById('open-editor-btn').onclick=openEd;
+      document.getElementById('banner-edit-btn').onclick=openEd;
+      document.getElementById('close-ed-btn').onclick=closeEd;
+      bd.onclick=closeEd;
+      document.getElementById('banner-dismiss-btn').onclick=()=>{ document.getElementById('template-bar').hidden=true; };
+      document.getElementById('ed-form').onsubmit=e=>{
+        e.preventDefault();
+        profile={
+          name:document.getElementById('e-name').value.trim()||DEF.name,
+          eyebrow:document.getElementById('e-eyebrow').value.trim()||DEF.eyebrow,
+          tagline:document.getElementById('e-tagline').value.trim()||DEF.tagline,
+          location:document.getElementById('e-loc').value.trim()||DEF.location,
+          focus:document.getElementById('e-focus').value.trim()||DEF.focus,
+          bio:document.getElementById('e-bio').value.trim()||DEF.bio,
+          email:document.getElementById('e-email').value.trim()||DEF.email,
+          hideTemplate:document.getElementById('e-hide').checked
+        };
+        try{localStorage.setItem(KEY,JSON.stringify(profile));}catch{}
+        applyProfile(); drawProjs(); closeEd(); toast('Profile saved locally!');
+      };
+      document.getElementById('e-export').onclick=()=>{
+        const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(profile,null,2)],{type:'application/json'}));
+        a.download='rafat-profile.json'; a.click(); toast('Exported JSON');
+      };
+      document.getElementById('e-reset').onclick=()=>{ profile={...DEF}; try{localStorage.setItem(KEY,JSON.stringify(profile));}catch{} applyProfile(); drawProjs(); closeEd(); toast('Reset to defaults'); };
+
+      // Boot
+      applyProfile(); resetRx(); tickRx(); drawSkills(); updInsp(); drawFlask(); showStage('feed'); drawMcCabe(); animCol(); drawProjs();
+    })();
+  </script>
+</body>
+</html>
